@@ -1,5 +1,6 @@
 import { JokeButton } from "@/components/joke-button";
 import { Rangoli } from "@/components/rangoli";
+import { TripForm } from "@/components/trip-form";
 
 type ChangelogEntry = {
   milestone: string;
@@ -9,6 +10,16 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M1",
+    title: "Trip form",
+    changes: [
+      "Trip form: region or cities, month, 1–4 days, travellers, budget and interests",
+      "Travellers grouped as kids (under 16), adults (16–65) and seniors (over 65)",
+      "Budget shown with Indian digit grouping, e.g. ₹1,50,000",
+      "Each field checked with a Zod schema, with what to fix shown next to it",
+    ],
+  },
   {
     milestone: "M0",
     title: "Placeholder app live",
@@ -43,9 +54,7 @@ export default function Home() {
         <p className="mt-4 text-lg text-white/75">
           A multi-agent assistant that plans realistic trips across India.
         </p>
-        <p className="mt-10 inline-block rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm backdrop-blur-sm">
-          Coming soon: your trip planner
-        </p>
+        <TripForm />
 
         <JokeButton />
 
