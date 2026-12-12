@@ -16,7 +16,7 @@ export function TripSummary({ request }: { request: TripRequest }) {
 
   return (
     <div className="mt-4 rounded-xl border border-emerald-300/30 bg-emerald-400/10 p-4 text-sm">
-      <p className="font-medium text-emerald-200">✓ Got it. Your trip request:</p>
+      <p className="font-medium text-emerald-200">Your trip request</p>
       <p className="mt-1 text-white/90">{parts.join(" · ")}</p>
       {request.mobilityNotes && (
         <p className="mt-1 text-white/70">Mobility: {request.mobilityNotes}</p>

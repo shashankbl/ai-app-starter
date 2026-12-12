@@ -1,6 +1,6 @@
 # Spec: Show the itinerary as day cards
 
-**Milestone:** M2 · **Status:** Draft
+**Milestone:** M2 · **Status:** Approved
 
 <!-- Claude drafted the top half. Edit it freely: it's yours. -->
 
@@ -36,13 +36,13 @@ As a traveller, I want each day of my plan shown as its own clear card with an e
 - **Model call:** none.
 
 ## 5. Tasks
-- [ ] Add `totalCost` and `isWithinBudget` to `lib/itinerary.ts`. Run `npm run build`.
-- [ ] Add `DayCard`. Run `npm run build`.
-- [ ] Add `ItineraryView` (header, budget line, cards, tips, "Plan another trip") and use it in `TripPlanner`. Run `npm run build`.
-- [ ] Check the layout at phone width and add the M2 changelog entry. Run `npm run lint` and `npm run build`.
+- [x] Add `totalCost` and `isWithinBudget` to `lib/itinerary.ts`. Run `npm run build`.
+- [x] Add `DayCard`. Run `npm run build`.
+- [x] Add `ItineraryView` (header, budget line, cards, tips, "Plan another trip") and use it in `TripPlanner`. Run `npm run build`.
+- [x] Check the layout at phone width and add the M2 changelog entry. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
 - [ ] Every line in "Done when" is true
 - [ ] `docs/critic-checklist.md` passes
-- [ ] `npm run lint` and `npm run build` pass
+- [x] `npm run lint` and `npm run build` pass
 - [ ] Looks right on the `.vercel.app` link from a phone

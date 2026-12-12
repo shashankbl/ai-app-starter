@@ -1,6 +1,6 @@
 import { JokeButton } from "@/components/joke-button";
 import { Rangoli } from "@/components/rangoli";
-import { TripForm } from "@/components/trip-form";
+import { TripPlanner } from "@/components/trip-planner";
 
 type ChangelogEntry = {
   milestone: string;
@@ -10,6 +10,17 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M2",
+    title: "AI trip plans",
+    changes: [
+      "\"Plan my trip\" asks Gemini for a day-by-day plan through /api/itinerary (key stays on the server)",
+      "Replies must match the Itinerary schema and the number of days asked for",
+      "Each day shown as a card: morning, afternoon, evening, travel and an estimated cost",
+      "Estimated total compared to your budget, clearly marked as an estimate",
+      "Friendly errors with Try again, and \"Plan another trip\" keeps your answers",
+    ],
+  },
   {
     milestone: "M1",
     title: "Trip form",
@@ -54,7 +65,7 @@ export default function Home() {
         <p className="mt-4 text-lg text-white/75">
           A multi-agent assistant that plans realistic trips across India.
         </p>
-        <TripForm />
+        <TripPlanner />
 
         <JokeButton />
 

@@ -110,7 +110,6 @@ flowchart TB
     A["Traveller fills in the trip form"]
     C{"Every field valid?<br/>TripRequest · Zod"}
     E["Shows what to fix<br/>next to each field"]
-    S["Shows a one-line summary"]
     L["Shows 'Planning your trip…'"]
     V["Day cards · estimated total vs budget · tips"]
     X["Friendly message + Try again<br/>form stays filled in"]
@@ -131,8 +130,7 @@ flowchart TB
   A --> C
   C -- "no" --> E
   E --> A
-  C -- "yes · M1 today" --> S
-  C -- "yes · M2" --> L
+  C -- "yes" --> L
   L -- "POST trip details" --> R
   R -- "no · 400" --> X
   R -- "yes" --> K
@@ -148,13 +146,12 @@ flowchart TB
 
   classDef built fill:#ffffff,stroke:#1c1917,stroke-width:1.5px,color:#1c1917
   classDef planned fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,stroke-dasharray:5 4,color:#1c1917
-  class A,C,E,S built
-  class L,V,X,R,K,P,Q,M planned
+  class A,C,E,L,V,X,R,K,P,Q,M built
 </pre>
   </div>
   <ul class="legend" aria-label="Legend">
-    <li><span class="swatch"></span>Built (M1)</li>
-    <li><span class="swatch planned"></span>Planned (M2)</li>
+    <li><span class="swatch"></span>Built (M1 trip form, M2 AI plans and day cards)</li>
+    <li><span class="swatch planned"></span>Planned (none right now)</li>
   </ul>
 
   <h2>Step by step</h2>
@@ -174,11 +171,11 @@ flowchart TB
     </thead>
     <tbody>
       <tr><td>Trip form and browser check</td><td><code>components/trip-form.tsx</code><br><code>lib/trip-request.ts</code></td><td><span class="tag built">Built · M1</span></td></tr>
-      <tr><td>Request summary</td><td><code>components/trip-summary.tsx</code></td><td><span class="tag built">Built · M1</span></td></tr>
-      <tr><td>System prompt and trip prompt</td><td><code>lib/prompts.ts</code></td><td><span class="tag planned">Planned · spec 2</span></td></tr>
-      <tr><td>Itinerary schema (the AI ↔ UI contract)</td><td><code>lib/itinerary.ts</code></td><td><span class="tag planned">Planned · spec 2</span></td></tr>
-      <tr><td>Server check, Gemini call, reply check</td><td><code>app/api/itinerary/route.ts</code></td><td><span class="tag planned">Planned · spec 2</span></td></tr>
-      <tr><td>Day cards, budget line, tips</td><td><code>components/itinerary-view.tsx</code><br><code>components/day-card.tsx</code></td><td><span class="tag planned">Planned · spec 3</span></td></tr>
+      <tr><td>Request summary (shown above the plan)</td><td><code>components/trip-summary.tsx</code></td><td><span class="tag built">Built · M1</span></td></tr>
+      <tr><td>System prompt and trip prompt</td><td><code>lib/prompts.ts</code></td><td><span class="tag built">Built · M2</span></td></tr>
+      <tr><td>Itinerary schema (the AI ↔ UI contract)</td><td><code>lib/itinerary.ts</code></td><td><span class="tag built">Built · M2</span></td></tr>
+      <tr><td>Server check, Gemini call, reply check</td><td><code>app/api/itinerary/route.ts</code><br><code>components/trip-planner.tsx</code></td><td><span class="tag built">Built · M2</span></td></tr>
+      <tr><td>Day cards, budget line, tips</td><td><code>components/itinerary-view.tsx</code><br><code>components/day-card.tsx</code></td><td><span class="tag built">Built · M2</span></td></tr>
     </tbody>
   </table>
 
@@ -190,7 +187,7 @@ flowchart TB
   </ul>
 
   <footer>
-    Source: the MVP specs in <a href="specs/mvp-overview.md">docs/specs/</a>. Update this page when a spec is marked Done. Diagram drawn with Mermaid (needs an internet connection).
+    Source: the MVP specs in <a href="specs/mvp-overview.md">docs/specs/</a>. Update this page when a new spec is built. Diagram drawn with Mermaid (needs an internet connection).
   </footer>
 </main>
 

@@ -1,0 +1,76 @@
+import { DayCard } from "@/components/day-card";
+import { TripSummary } from "@/components/trip-summary";
+import { formatINR } from "@/lib/format";
+import { isWithinBudget, totalCost, type Itinerary } from "@/lib/itinerary";
+import type { TripRequest } from "@/lib/trip-request";
+
+/**
+ * The whole plan: title, summary, estimated total vs budget, one card per
+ * day, tips, and a way back to the form.
+ */
+export function ItineraryView({
+  itinerary,
+  request,
+  onPlanAnother,
+}: {
+  itinerary: Itinerary;
+  request: TripRequest;
+  onPlanAnother: () => void;
+}) {
+  const total = totalCost(itinerary);
+  const within = isWithinBudget(total, request.budgetINR);
+
+  return (
+    <section aria-labelledby="trip-title" className="break-words">
+      <TripSummary request={request} />
+
+      <h2 id="trip-title" tabIndex={-1} className="mt-6 text-3xl font-semibold tracking-tight focus:outline-none">
+        {itinerary.tripTitle}
+      </h2>
+      <p className="mt-2 text-white/80">{itinerary.summary}</p>
+
+      <div
+        className={`mt-5 rounded-xl border p-4 text-sm ${
+          within
+            ? "border-emerald-300/30 bg-emerald-400/10"
+            : "border-amber-300/40 bg-amber-400/10"
+        }`}
+      >
+        <p className="font-medium text-white">
+          Estimated total ≈ {formatINR(total)}:{" "}
+          <span className={within ? "text-emerald-200" : "text-amber-200"}>
+            {within ? "within" : "over"} your {formatINR(request.budgetINR)} budget
+          </span>
+        </p>
+        <p className="mt-1 text-white/60">Estimates only. Actual prices vary.</p>
+      </div>
+
+      <ol className="mt-6 space-y-4">
+        {itinerary.days.map((day) => (
+          <li key={day.day}>
+            <DayCard day={day} />
+          </li>
+        ))}
+      </ol>
+
+      {itinerary.tips.length > 0 && (
+        <div className="mt-8">
+          <h3 className="text-sm font-medium uppercase tracking-widest text-white/60">Tips</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-white/85">
+            {itinerary.tips.map((tip, i) => (
+              <li key={`${i}-${tip}`}>{tip}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={onPlanAnother}
+        className="mt-8 w-full rounded-full border border-white/30 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
+      >
+        Plan another trip
+      </button>
+    </section>
+  );
+}
