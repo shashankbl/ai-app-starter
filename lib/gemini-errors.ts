@@ -6,6 +6,9 @@
 export const MISSING_KEY_MESSAGE =
   "GOOGLE_GENERATIVE_AI_API_KEY is not set. Add it to .env.local (laptop) or Vercel → Settings → Environment Variables, then restart or redeploy.";
 
+export const WRONG_SHAPE_MESSAGE =
+  "The planner's reply didn't come back in the expected shape. Please try again.";
+
 /** True when the Gemini API key is configured on the server. */
 export function hasGeminiKey() {
   return Boolean(process.env.GOOGLE_GENERATIVE_AI_API_KEY);

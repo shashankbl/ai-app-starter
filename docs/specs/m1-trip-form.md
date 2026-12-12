@@ -1,6 +1,6 @@
 # Spec: Trip form
 
-**Milestone:** M1 · **Status:** Approved
+**Milestone:** M1 · **Status:** Done
 
 <!-- Claude drafted the top half from your trip-form table. Edit it freely: it's yours. -->
 
@@ -8,10 +8,10 @@
 As a traveller planning a short trip in India, I want to fill in one form saying where, when, how long, who's coming, my budget and my interests, so that the planner has everything it needs without asking me follow-up questions.
 
 ## 2. Done when
-- [ ] When I open the home page, I see a trip form instead of "Coming soon", with these fields: **Region or cities**, **Month**, **Days**, **Travelers** (Kids under 16, Adults 16–65, Seniors over 65, plus an optional mobility note), **Budget (INR)** and **Interests**.
-- [ ] When I type a budget like `150000`, it shows as **₹1,50,000** (Indian digit grouping).
-- [ ] When I submit a valid form, I see a one-line summary: *"4 days in Jaipur, Udaipur in December · 2 adults, 1 senior · ₹1,50,000 · Forts & palaces, Food"*.
-- [ ] When I leave a field empty or out of range (for example 5 days, or no adults or seniors), I see a message next to that field saying what to fix, for example *"Trips can be 1 to 4 days"*, and nothing is submitted.
+- [x] When I open the home page, I see a trip form instead of "Coming soon", with these fields: **Region or cities**, **Month**, **Days**, **Travelers** (Kids under 16, Adults 16–65, Seniors over 65, plus an optional mobility note), **Budget (INR)** and **Interests**.
+- [x] When I type a budget like `150000`, it shows as **₹1,50,000** (Indian digit grouping).
+- [x] When I submit a valid form, I see a one-line summary: *"4 days in Jaipur, Udaipur in December · 2 adults, 1 senior · ₹1,50,000 · Forts & palaces, Food"*.
+- [x] When I leave a field empty or out of range (for example 5 days, or no adults or seniors), I see a message next to that field saying what to fix, for example *"Trips can be 1 to 4 days"*, and nothing is submitted.
 
 ## 3. Not now
 - Calling the AI (spec 2)
@@ -58,7 +58,7 @@ As a traveller planning a short trip in India, I want to fill in one form saying
 - [x] Add the M1 changelog entry. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass
-- [ ] The form works on a phone-width screen
+- [x] The form works on a phone-width screen
