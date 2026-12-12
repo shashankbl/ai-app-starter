@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India Trip Planner · How a trip gets planned</title>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #78716c;
+      --line: #e7e5e4;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0a09;
+        --surface: #1c1917;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --line: #292524;
+        --accent: #fbbf24;
+        --accent-soft: #422006;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 64px 24px 96px; }
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 8px 0 12px; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin: 56px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+    p { margin: 0 0 16px; }
+    .lede { color: var(--muted); font-size: 18px; max-width: 640px; }
+    .figure {
+      margin: 24px 0 0;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    .mermaid { margin: 0; text-align: center; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .legend li { display: flex; align-items: center; gap: 8px; }
+    .swatch { width: 28px; height: 16px; border-radius: 4px; border: 1.5px solid var(--text); }
+    .swatch.planned { border: 1.5px dashed var(--accent); background: var(--accent-soft); }
+    .swatch.server { border: 1px solid var(--line); background: var(--accent-soft); opacity: 0.6; }
+    ol.steps { padding-left: 20px; margin: 0; }
+    ol.steps li { margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; }
+    code {
+      font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--line);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag.built { background: var(--text); color: var(--bg); }
+    .tag.planned { border: 1px dashed var(--accent); color: var(--accent); }
+    ul.rules { padding-left: 20px; margin: 0; }
+    ul.rules li { margin-bottom: 8px; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">India Trip Planner · MVP</p>
+  <h1>How a trip gets planned</h1>
+  <p class="lede">From filling in the form to seeing day cards: what happens in the browser, on the server and at Gemini, and where things can go wrong.</p>
+
+  <h2>The flow</h2>
+  <div class="figure">
+<pre class="mermaid">
+flowchart TB
+  subgraph Browser["Browser"]
+    direction TB
+    A["Traveller fills in the trip form"]
+    C{"Every field valid?<br/>TripRequest · Zod"}
+    E["Shows what to fix<br/>next to each field"]
+    S["Shows a one-line summary"]
+    L["Shows 'Planning your trip…'"]
+    V["Day cards · estimated total vs budget · tips"]
+    X["Friendly message + Try again<br/>form stays filled in"]
+  end
+
+  subgraph Server["Server · /api/itinerary · the API key lives only here"]
+    direction TB
+    R{"Request valid?<br/>TripRequest again"}
+    K{"API key set?"}
+    P["Builds the prompt<br/>system prompt + trip details"]
+    Q{"Reply matches Itinerary<br/>and has the right number of days?"}
+  end
+
+  subgraph AI["Gemini · gemini-3.5-flash-lite"]
+    M["Writes the plan as JSON<br/>in the Itinerary shape"]
+  end
+
+  A --> C
+  C -- "no" --> E
+  E --> A
+  C -- "yes · M1 today" --> S
+  C -- "yes · M2" --> L
+  L -- "POST trip details" --> R
+  R -- "no · 400" --> X
+  R -- "yes" --> K
+  K -- "no · 503" --> X
+  K -- "yes" --> P
+  P --> M
+  M -- "error or timeout · 502" --> X
+  M --> Q
+  Q -- "no · 502" --> X
+  Q -- "yes" --> V
+  X -- "Try again" --> L
+  V -- "Plan another trip" --> A
+
+  classDef built fill:#ffffff,stroke:#1c1917,stroke-width:1.5px,color:#1c1917
+  classDef planned fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,stroke-dasharray:5 4,color:#1c1917
+  class A,C,E,S built
+  class L,V,X,R,K,P,Q,M planned
+</pre>
+  </div>
+  <ul class="legend" aria-label="Legend">
+    <li><span class="swatch"></span>Built (M1)</li>
+    <li><span class="swatch planned"></span>Planned (M2)</li>
+  </ul>
+
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li><strong>Fill in the form.</strong> Region or cities, month, 1–4 days, kids (under 16), adults (16–65), seniors (over 65), a budget in INR and up to 5 interests.</li>
+    <li><strong>The browser checks it.</strong> The <code>TripRequest</code> schema finds any field that's wrong and shows what to fix next to it. Nothing is sent until every field passes.</li>
+    <li><strong>The server checks it again.</strong> Anyone can send a request straight to the API, so the server never trusts the browser and runs the same schema.</li>
+    <li><strong>The server asks Gemini.</strong> It sends your system prompt and the trip details, and tells Gemini to reply only in the <code>Itinerary</code> shape. The API key is used here and never leaves the server.</li>
+    <li><strong>The server checks the reply.</strong> Zod confirms the shape and the code checks the day count. A bad reply becomes a friendly message, never a broken page.</li>
+    <li><strong>The browser draws the plan.</strong> One card per day, with costs marked as estimates and the total compared to your budget.</li>
+  </ol>
+
+  <h2>Where each step lives</h2>
+  <table>
+    <thead>
+      <tr><th>Step</th><th>File</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Trip form and browser check</td><td><code>components/trip-form.tsx</code><br><code>lib/trip-request.ts</code></td><td><span class="tag built">Built · M1</span></td></tr>
+      <tr><td>Request summary</td><td><code>components/trip-summary.tsx</code></td><td><span class="tag built">Built · M1</span></td></tr>
+      <tr><td>System prompt and trip prompt</td><td><code>lib/prompts.ts</code></td><td><span class="tag planned">Planned · spec 2</span></td></tr>
+      <tr><td>Itinerary schema (the AI ↔ UI contract)</td><td><code>lib/itinerary.ts</code></td><td><span class="tag planned">Planned · spec 2</span></td></tr>
+      <tr><td>Server check, Gemini call, reply check</td><td><code>app/api/itinerary/route.ts</code></td><td><span class="tag planned">Planned · spec 2</span></td></tr>
+      <tr><td>Day cards, budget line, tips</td><td><code>components/itinerary-view.tsx</code><br><code>components/day-card.tsx</code></td><td><span class="tag planned">Planned · spec 3</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Three rules the flow keeps</h2>
+  <ul class="rules">
+    <li><strong>The key stays on the server.</strong> The browser only ever talks to <code>/api/itinerary</code>.</li>
+    <li><strong>Check twice, trust nothing.</strong> Requests are checked in the browser and on the server, and the AI's reply is checked too.</li>
+    <li><strong>Costs are estimates.</strong> Every amount is shown with ≈ and labelled as an estimate. Travel hours are marked "approx." until we have reference data.</li>
+  </ul>
+
+  <footer>
+    Source: the MVP specs in <a href="specs/mvp-overview.md">docs/specs/</a>. Update this page when a spec is marked Done. Diagram drawn with Mermaid (needs an internet connection).
+  </footer>
+</main>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    flowchart: { curve: "basis", padding: 12, nodeSpacing: 36, rankSpacing: 44 },
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+      fontSize: "14px",
+      lineColor: dark ? "#a8a29e" : "#78716c",
+      clusterBkg: dark ? "#1c1917" : "#fafaf9",
+      clusterBorder: dark ? "#44403c" : "#e7e5e4",
+      titleColor: dark ? "#f5f5f4" : "#1c1917",
+      edgeLabelBackground: dark ? "#1c1917" : "#ffffff",
+      tertiaryTextColor: dark ? "#d6d3d1" : "#57534e",
+    },
+  });
+</script>
+</body>
+</html>
