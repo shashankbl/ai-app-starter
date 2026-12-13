@@ -1,6 +1,7 @@
 import { DayCard } from "@/components/day-card";
 import { TripSummary } from "@/components/trip-summary";
 import { convertedText, describeRate, formatRateDate, type ShowIn } from "@/lib/currency";
+import type { PlanForecasts } from "@/lib/forecast";
 import { formatINR } from "@/lib/format";
 import { isWithinBudget, totalCost, type Itinerary } from "@/lib/itinerary";
 import type { TripRequest } from "@/lib/trip-request";
@@ -14,11 +15,14 @@ export function ItineraryView({
   request,
   onEditTrip,
   showIn = null,
+  forecasts = null,
 }: {
   itinerary: Itinerary;
   request: TripRequest;
   /** Also show prices in this currency; null for rupees only. */
   showIn?: ShowIn;
+  /** One forecast (or null) per day, plus a note; null if there are none to show. */
+  forecasts?: PlanForecasts | null;
   /** Scrolls back to the form. Phones only: on wide screens it's alongside. */
   onEditTrip: () => void;
 }) {
@@ -62,10 +66,17 @@ export function ItineraryView({
         )}
       </div>
 
+      {forecasts?.note && (
+        <p className="mt-4 text-sm text-white/65">
+          <span aria-hidden="true">🌤️ </span>
+          {forecasts.note}
+        </p>
+      )}
+
       <ol className="mt-6 space-y-4">
-        {itinerary.days.map((day) => (
+        {itinerary.days.map((day, i) => (
           <li key={day.day}>
-            <DayCard day={day} showIn={showIn} />
+            <DayCard day={day} showIn={showIn} forecast={forecasts?.days[i] ?? null} />
           </li>
         ))}
       </ol>

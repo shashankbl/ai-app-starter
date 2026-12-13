@@ -6,13 +6,14 @@ import { PlanPlaceholder } from "@/components/plan-placeholder";
 import { TripChat } from "@/components/trip-chat";
 import { TripForm } from "@/components/trip-form";
 import { ExchangeRates, type DisplayCurrency, type ShowIn } from "@/lib/currency";
+import { PlanForecasts } from "@/lib/forecast";
 import { Itinerary } from "@/lib/itinerary";
 import type { TripRequest } from "@/lib/trip-request";
 
 type PlannerState =
   | { status: "idle" }
   | { status: "loading"; request: TripRequest }
-  | { status: "done"; request: TripRequest; itinerary: Itinerary }
+  | { status: "done"; request: TripRequest; itinerary: Itinerary; forecasts: PlanForecasts | null }
   | { status: "error"; request: TripRequest; message: string };
 
 type RatesState =
@@ -109,7 +110,17 @@ export function TripPlanner() {
         });
         return;
       }
-      setState({ status: "done", request, itinerary: itinerary.data });
+      // The forecasts are extra: if they don't check out, show the plan without them.
+      const forecasts = PlanForecasts.safeParse(data.forecasts);
+      setState({
+        status: "done",
+        request,
+        itinerary: itinerary.data,
+        forecasts:
+          forecasts.success && forecasts.data.days.length === itinerary.data.days.length
+            ? forecasts.data
+            : null,
+      });
     } catch {
       setState({
         status: "error",
@@ -169,6 +180,7 @@ export function TripPlanner() {
             request={state.request}
             onEditTrip={editTrip}
             showIn={showIn}
+            forecasts={state.forecasts}
           />
         )}
       </section>

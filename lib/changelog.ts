@@ -16,6 +16,8 @@ export const changelog: ChangelogEntry[] = [
     changes: [
       "Optional start date in the trip form; picking it sets the month to match",
       "\"How it works\" page, linked from the footer: the steps from form to plan, where the information comes from, and what happens to your details",
+      "Weather forecast on each day card when your trip starts within 16 days (Open-Meteo, fetched by code, never retyped by the model)",
+      "\"How the planner thinks\" flowchart on the How it works page: the specialist agents, their tools and the composer, each marked Live or Coming in M4",
     ],
   },
   {

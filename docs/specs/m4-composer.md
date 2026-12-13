@@ -41,7 +41,7 @@ As a traveller, I want my plan to come from specialists who each think hard abou
     - The day-count check (`hasExpectedDays`) still applies.
   - `lib/agents/briefs.ts`: add `AgentBriefs = { season, logistics, budget, culture }`, so the browser can check the briefs too
   - `app/api/itinerary/route.ts`: the agents with `Promise.all`, then the composer
-    - It returns `{ itinerary, briefs }`.
+    - It keeps the day-card forecast step from [m4-day-card-forecast.md](m4-day-card-forecast.md) after the composer, so it returns `{ itinerary, briefs, forecasts }`. That step can reuse the season brief's forecasts, which are cached anyway.
     - The request checks and the missing-key reply stay the same.
     - An `AgentError` becomes a friendly 502 that names the specialist. A rate limit still says to wait a minute.
   - `components/how-plan-was-made.tsx` (new): the closed **How this plan was made** section with four parts

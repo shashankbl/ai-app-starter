@@ -1,4 +1,5 @@
 import { convertedText, type ShowIn } from "@/lib/currency";
+import { weatherIcon, type DayForecast } from "@/lib/forecast";
 import { formatINR } from "@/lib/format";
 import type { ItineraryDay } from "@/lib/itinerary";
 
@@ -17,7 +18,16 @@ function formatHours(hours: number) {
 }
 
 /** One day of the plan. Purely presentational: no state, no effects. */
-export function DayCard({ day, showIn = null }: { day: ItineraryDay; showIn?: ShowIn }) {
+export function DayCard({
+  day,
+  showIn = null,
+  forecast = null,
+}: {
+  day: ItineraryDay;
+  showIn?: ShowIn;
+  /** That day's forecast for the day's city, from Open-Meteo; null when there isn't one. */
+  forecast?: DayForecast | null;
+}) {
   const { travel } = day;
   const converted = convertedText(day.estCostINR, showIn);
   const parts = [
@@ -34,6 +44,17 @@ export function DayCard({ day, showIn = null }: { day: ItineraryDay; showIn?: Sh
         </p>
         <h3 className="mt-1 text-lg font-semibold text-white">{day.theme}</h3>
       </header>
+
+      {forecast && (
+        <p className="mt-3 text-sm text-white/85">
+          <span aria-hidden="true">{weatherIcon(forecast.rainChancePercent)} </span>
+          {forecast.maxTempC} °C max ·{" "}
+          {forecast.rainChancePercent === null
+            ? "chance of rain unknown"
+            : `${forecast.rainChancePercent}% chance of rain`}{" "}
+          <span className="text-white/50">(forecast)</span>
+        </p>
+      )}
 
       {travel.mode !== "none" && (
         <p className="mt-3 inline-flex flex-wrap items-center gap-x-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-sm text-white/90">

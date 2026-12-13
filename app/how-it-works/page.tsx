@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AGENTS_LIVE, AgentFlowchart } from "@/components/agent-flowchart";
 
 export const metadata: Metadata = {
   title: "How it works · India Trip Planner",
@@ -26,7 +27,7 @@ const STEPS = [
   },
   {
     title: "You get day cards",
-    text: "One card per day with morning, afternoon and evening, travel and an estimated cost, plus the total against your budget and some tips.",
+    text: "One card per day with morning, afternoon and evening, travel and an estimated cost, plus the total against your budget and some tips. With a start date within 16 days, each card also shows that day's weather forecast.",
   },
 ] as const;
 
@@ -34,7 +35,7 @@ const FEATURES = [
   {
     icon: "🗺️",
     title: "Your trip plan",
-    text: "Fill in the form and click Plan my trip. It can take up to a minute. Change any answer and plan again: the form keeps what you typed.",
+    text: "Fill in the form and click Plan my trip. It can take up to a minute. Add a start date to see each day's forecast. Change any answer and plan again: the form keeps what you typed.",
   },
   {
     icon: "💬",
@@ -68,6 +69,11 @@ const SOURCES = [
     what: "Travel times and the best season",
     source: "Gemini's general knowledge",
     trust: "Approximate. Check timetables and the weather before you book.",
+  },
+  {
+    what: "Weather on the day cards",
+    source: "Open-Meteo forecast (free), fetched by our server",
+    trust: "A real forecast, only for trips within 16 days. Forecasts change, so check again before you go.",
   },
   {
     what: "Exchange rates",
@@ -126,6 +132,28 @@ export default function HowItWorksPage() {
             Your browser only ever talks to our own server. The key that unlocks Gemini stays on the
             server and is never sent to your browser.
           </p>
+        </section>
+
+        <section aria-labelledby="thinking" className="mt-12">
+          <h2 id="thinking" className={sectionHeading}>
+            How the planner thinks
+          </h2>
+          <p className="mt-3 max-w-2xl text-white/80">
+            The planner is being rebuilt as a team of AI agents. Several specialists work at the same
+            time, each with its own tools; one composer combines their work; and code checks the result
+            before you see it.
+          </p>
+          {!AGENTS_LIVE && (
+            <p className="mt-3 max-w-2xl rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white/75">
+              <span className="font-medium text-white">Today:</span> one Gemini call writes the whole plan
+              (step 3 above), then code adds each day&apos;s forecast with getWeather. The boxes marked{" "}
+              <span className="font-medium text-white">Coming in M4</span> are being built and will replace the
+              single call.
+            </p>
+          )}
+          <div className="mt-5">
+            <AgentFlowchart />
+          </div>
         </section>
 
         <section aria-labelledby="features" className="mt-12">
@@ -191,7 +219,10 @@ export default function HowItWorksPage() {
               Your trip details and chat questions are sent to Google&apos;s Gemini to write the answers, under
               Google&apos;s Gemini API terms. Please don&apos;t type anything private into the notes or the chat.
             </li>
-            <li>Looking up exchange rates sends nothing about you: it&apos;s the same request for everyone.</li>
+            <li>
+              For the weather, Open-Meteo receives the cities in your plan and your trip dates, nothing else.
+              Looking up exchange rates sends nothing about you: it&apos;s the same request for everyone.
+            </li>
           </ul>
         </section>
 

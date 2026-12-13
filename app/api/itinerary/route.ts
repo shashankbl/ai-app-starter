@@ -12,6 +12,7 @@ import {
   describeGeminiError,
   hasGeminiKey,
 } from "@/lib/gemini-errors";
+import { forecastsForPlan } from "@/lib/day-forecasts";
 import { Itinerary, hasExpectedDays } from "@/lib/itinerary";
 import { GEMINI_MODEL } from "@/lib/model";
 import {
@@ -31,7 +32,10 @@ export const maxDuration = 60;
  * Itinerary shape, checks the reply and returns it. Server-only: the API
  * key is read here and never sent to the browser.
  *
- * Replies: 200 { itinerary } · 400 { error, fieldErrors } · 502/503 { error }
+ * Then code (not the model) adds the weather forecast for each day, when
+ * the trip starts within 16 days.
+ *
+ * Replies: 200 { itinerary, forecasts } · 400 { error, fieldErrors } · 502/503 { error }
  */
 export async function POST(request: Request) {
   // 1. Never trust the browser: check the request with the same schema as the form.
@@ -84,7 +88,11 @@ export async function POST(request: Request) {
       return Response.json({ error: WRONG_SHAPE_MESSAGE }, { status: 502 });
     }
 
-    return Response.json({ itinerary });
+    // 4. The forecast for each day card. Never fails the plan: at worst each
+    //    card just has no weather line.
+    const forecasts = await forecastsForPlan(parsed.data, itinerary);
+
+    return Response.json({ itinerary, forecasts });
   } catch (error) {
     if (
       NoObjectGeneratedError.isInstance(error) ||
