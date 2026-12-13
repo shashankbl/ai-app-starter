@@ -53,6 +53,7 @@ export const CHAT_RULES = `Rules for this conversation:
 - Keep answers short: under about 120 words. Write plain text. For lists, start each line with "- ". Don't use headings, bold, tables or other formatting.
 - Give prices as ranges in INR and say they are estimates.
 - For train timetables, opening hours, visa or health rules, say they can change and suggest checking the official source.
+- Travel times and advice on the best season are general guidance, not checked data: say they are approximate and suggest checking before booking.
 - If a question isn't about this trip or travel in India, say briefly that you can only help with this trip.
 - If they want to change the plan, describe the change in words, and suggest they edit the trip form and plan again to get new day cards.
 - If you don't know something, say so instead of guessing.`;
