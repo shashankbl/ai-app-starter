@@ -29,7 +29,7 @@ What comes after the MVP is in [future-steps.md](future-steps.md), starting with
 | Itinerary API | `app/api/itinerary/route.ts` | Server only | Reads the key, calls Gemini, validates the reply, returns JSON |
 | Model ID | `lib/model.ts` | Server | `GEMINI_MODEL` = `gemini-3.5-flash-lite`, kept in one place |
 
-The API key is read only inside `app/api/itinerary/route.ts`, and the browser never sees it. The browser only talks to our own `/api/itinerary`, the same pattern as the joke button.
+The API key is read only inside `app/api/itinerary/route.ts`, and the browser never sees it. The browser only talks to our own `/api/itinerary`, the same pattern as the city-fact button.
 
 ## One request, start to finish
 

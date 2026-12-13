@@ -1,4 +1,4 @@
-import { JokeButton } from "@/components/joke-button";
+import { CityFactButton } from "@/components/city-fact-button";
 import { Rangoli } from "@/components/rangoli";
 import { TripPlanner } from "@/components/trip-planner";
 
@@ -20,6 +20,7 @@ const changelog: ChangelogEntry[] = [
       "Estimated total compared to your budget, clearly marked as an estimate",
       "Friendly errors with Try again; your answers are always kept",
       "Split screen: trip form on the left, plan on the right (stacked on phones)",
+      "\"Tell me about an Indian city\": a short AI fact about a random city, which also checks the Gemini connection",
     ],
   },
   {
@@ -81,7 +82,7 @@ export default function Home() {
             About this app
           </h2>
 
-          <JokeButton />
+          <CityFactButton />
 
           <h3 className="mt-12 text-sm font-medium uppercase tracking-widest text-white/60">
             Changelog
