@@ -1,6 +1,6 @@
 # Spec: Prices in your own currency (convertCurrency)
 
-**Milestone:** M3 · **Status:** Approved
+**Milestone:** M3 · **Status:** Done
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -8,12 +8,12 @@
 As an international traveller, I want to see my budget and my plan's costs in my own currency as well as in rupees, so that I understand what the trip will cost me without converting in my head.
 
 ## 2. Done when
-- [ ] In the trip form, next to the budget, I can choose **Show prices in**: Rupees only (the default), US dollar, Euro, British pound, Australian dollar, Canadian dollar, Singapore dollar or Japanese yen.
-- [ ] When I pick a currency, under my ₹ budget I see its value in that currency, for example *"≈ $1,623 · ECB rate of 11 Dec 2026 · estimate"*. It updates as I type.
-- [ ] In my plan, each day card shows **≈ ₹12,000 (≈ $130) (estimate)**. The budget box shows the total and my budget in both currencies, plus *"$1 ≈ ₹92.42 at the European Central Bank reference rate of 11 Dec 2026. Rates update once per working day; converted prices are estimates."*
-- [ ] When I change the currency, the form and the plan update straight away, without planning again.
-- [ ] If the exchange rates can't be fetched, I see *"Couldn't get today's exchange rates, so prices are shown in rupees only."* Planning still works.
-- [ ] With **Rupees only**, the form and the plan look exactly as they do today.
+- [x] In the trip form, next to the budget, I can choose **Show prices in**: Rupees only (the default), US dollar, Euro, British pound, Australian dollar, Canadian dollar, Singapore dollar or Japanese yen.
+- [x] When I pick a currency, under my ₹ budget I see its value in that currency, for example *"≈ $1,623 · ECB rate of 11 Dec 2026 · estimate"*. It updates as I type.
+- [x] In my plan, each day card shows **≈ ₹12,000 (≈ $130) (estimate)**. The budget box shows the total and my budget in both currencies, plus *"$1 ≈ ₹92.42 at the European Central Bank reference rate of 11 Dec 2026. Rates update once per working day; converted prices are estimates."*
+- [x] When I change the currency, the form and the plan update straight away, without planning again.
+- [x] If the exchange rates can't be fetched, I see *"Couldn't get today's exchange rates, so prices are shown in rupees only."* Planning still works.
+- [x] With **Rupees only**, the form and the plan look exactly as they do today.
 
 ## 3. Not now
 - Typing the budget in another currency (the budget is still entered in rupees, and Gemini still plans in rupees)
@@ -88,8 +88,8 @@ As an international traveller, I want to see my budget and my plan's costs in my
 - [x] Add the changelog line, and update the README and the Commands list in `CLAUDE.md`, `AGENTS.md` and `GEMINI.md` together. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass, with no key set
-- [ ] Tried on the live link: plan the example trip, switch between Rupees only, US dollar and Japanese yen, and compare one amount with a calculator
-- [ ] Checked at phone width (about 390px): the longer cost lines don't overflow
+- [x] Tried on the live link: plan the example trip, switch between Rupees only, US dollar and Japanese yen, and compare one amount with a calculator
+- [x] Checked at phone width (about 390px): the longer cost lines don't overflow
