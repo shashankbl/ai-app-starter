@@ -1,0 +1,5 @@
+{
+  "about": "Typical door-to-door travel times between Indian cities, read by the logistics agent's getTravelTime tool. Add only reviewed rows, and give each one a source from the sources list. Hours are typical times, not timetables. Checked by lib/travel-time.ts.",
+  "sources": [],
+  "routes": []
+}

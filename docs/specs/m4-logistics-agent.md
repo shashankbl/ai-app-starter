@@ -1,6 +1,6 @@
 # Spec: Logistics agent (with getTravelTime)
 
-**Milestone:** M4 · **Status:** Draft · Spec 2 of 5 ([overview](m4-agents-overview.md)) · Uses `geocodeCity` from spec 1
+**Milestone:** M4 · **Status:** Approved · Spec 2 of 5 ([overview](m4-agents-overview.md)) · Uses `geocodeCity` from spec 1
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -72,14 +72,14 @@ As a traveller, I want a route that's realistic to travel, with road times based
 - **Privacy:** OSRM receives coordinates only, and Open-Meteo city names. Nothing about the traveller is sent.
 
 ## 5. Tasks
-- [ ] Add `data/india-travel-times.json` (empty) and its schema. Check that a malformed row fails the build, then remove it. Run `npm run build`.
-- [ ] Add `lib/travel-time.ts`. Check it against the real APIs:
+- [x] Add `data/india-travel-times.json` (empty) and its schema. Check that a malformed row fails the build, then remove it. Run `npm run build`. *(A script confirmed that a typo in the mode, hours as text, and an unknown source are each rejected when the file loads. The build only loads this file once spec 5 connects the agents, so spec 5 re-checks the build failure.)*
+- [x] Add `lib/travel-time.ts`. Check it against the real APIs:
   - Jaipur → Agra by car gives about 239 km and about 2.9 h, from the road route.
   - Mumbai → Port Blair gives "no road route".
   - A train leg gives "no reference data".
 
   Run `npm run build`.
-- [ ] Add `LogisticsBrief` and `lib/agents/logistics.ts`. Test it with the AI SDK's test model:
+- [x] Add `LogisticsBrief` and `lib/agents/logistics.ts`. Test it with the AI SDK's test model:
   - A good route passes, with distances filled in.
   - A road leg shorter than OSRM's time is raised.
   - The wrong number of days and a 14-hour day are rejected.
@@ -89,4 +89,4 @@ As a traveller, I want a route that's realistic to travel, with road times based
 ## 6. Check
 - [ ] Every line in "Done when" is true (after spec 5)
 - [ ] `docs/critic-checklist.md` passes. Train and flight times are a known gap until the data file has rows.
-- [ ] `npm run lint` and `npm run build` pass, with no key set and with no network
+- [x] `npm run lint` and `npm run build` pass, with no key set and with no network

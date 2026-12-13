@@ -75,7 +75,7 @@ As a traveller, I want my plan to come from specialists who each think hard abou
   - The wrong number of days is rejected.
 
   Run `npm run build`.
-- [ ] Switch `app/api/itinerary/route.ts` to the agent pipeline. Test the whole route with a test model that answers as each specialist:
+- [ ] Switch `app/api/itinerary/route.ts` to the agent pipeline. Also check that a malformed row in `data/india-travel-times.json` now fails `npm run build` (left over from spec 2). Test the whole route with a test model that answers as each specialist:
   - A good run returns `{ itinerary, briefs }`.
   - A failing budget agent gives *"The budget planner didn't answer…"* and stops the others.
   - The 400 and 503 answers are unchanged.

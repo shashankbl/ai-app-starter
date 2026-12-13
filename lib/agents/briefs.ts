@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Travel } from "@/lib/itinerary";
 import { MONTHS } from "@/lib/trip-request";
 
 /**
@@ -73,3 +74,49 @@ export const SeasonBrief = z.object({
 export type SeasonJudgement = z.infer<typeof SeasonJudgement>;
 export type PlaceForecast = z.infer<typeof PlaceForecast>;
 export type SeasonBrief = z.infer<typeof SeasonBrief>;
+
+// ── Logistics agent ────────────────────────────────────────────────────────
+
+/** What the logistics agent's model writes. Loose on purpose: code checks and tidies it. */
+export const LogisticsJudgement = z.object({
+  route: z
+    .array(
+      z.object({
+        day: z.number().int().describe("Day number, starting at 1"),
+        city: z.string().describe("Where the group sleeps that night"),
+        travel: Travel,
+      }),
+    )
+    .describe("Exactly one entry per day of the trip, in order"),
+  pacingNotes: z
+    .array(z.string())
+    .describe("1 to 4 notes on pace and rest, e.g. 'Slow first morning after the 6 h drive, for the senior traveller'"),
+  localTransport: z
+    .array(z.string())
+    .describe("1 to 4 tips on getting around inside the cities"),
+});
+
+/** Where a leg's time came from. */
+export const TIME_SOURCES = ["road route", "reference data", "estimate", "none"] as const;
+
+/** The logistics agent's brief, after code has checked and tidied it. */
+export const LogisticsBrief = z.object({
+  route: z
+    .array(
+      z.object({
+        day: z.number().int().min(1),
+        city: z.string().min(1).max(80),
+        travel: Travel,
+        /** Road distance, filled in by code from getTravelTime; null if unknown. */
+        distanceKm: z.number().nullable(),
+        /** Filled in by code: "road route" (OSRM), "reference data", "estimate" or "none". */
+        timeSource: z.enum(TIME_SOURCES),
+      }),
+    )
+    .min(1),
+  pacingNotes: z.array(z.string().min(1).max(200)).min(1).max(4),
+  localTransport: z.array(z.string().min(1).max(200)).min(1).max(4),
+});
+
+export type LogisticsJudgement = z.infer<typeof LogisticsJudgement>;
+export type LogisticsBrief = z.infer<typeof LogisticsBrief>;
