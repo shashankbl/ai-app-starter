@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { budgetAgent } from "@/lib/agents/budget";
+import type { CriticReview } from "@/lib/agents/briefs";
 import { composeItinerary } from "@/lib/agents/compose";
+import { codeChecks, reviewPlan } from "@/lib/agents/critic";
 import { cultureAgent } from "@/lib/agents/culture";
 import { logisticsAgent } from "@/lib/agents/logistics";
 import { AGENT_LABELS, AgentError } from "@/lib/agents/run-agent";
@@ -21,6 +23,11 @@ export const maxDuration = 60;
 const DEADLINE_MS = (60 - 10) * 1000;
 /** The four specialists run at the same time and share this limit. */
 const SPECIALISTS_MS = 22_000;
+/** The review needs at least this much time left to start, and gets at most the second. */
+const CRITIC_MIN_MS = 8_000;
+const CRITIC_MAX_MS = 12_000;
+/** The one revision only starts if this much time is left (the composer is the slowest step). */
+const REVISION_MIN_MS = 20_000;
 /** The forecasts are optional: they're skipped if less than this is left. */
 const FORECAST_MIN_MS = 8_000;
 
@@ -30,11 +37,12 @@ const FORECAST_MIN_MS = 8_000;
  * Checks the trip, then four specialist agents (season, logistics, budget,
  * culture) work on it at the same time, each returning a brief. The composer
  * writes the day-by-day plan from the briefs, and code makes every day follow
- * the Logistics route. Finally code adds each day's weather forecast when the
- * trip starts within 16 days. Server-only: the API key is read here and
- * never sent to the browser.
+ * the Logistics route. A critic reviews the plan; if it finds problems and
+ * there's time, the composer revises it once (never more). Finally code adds
+ * each day's weather forecast when the trip starts within 16 days.
+ * Server-only: the API key is read here and never sent to the browser.
  *
- * Replies: 200 { itinerary, briefs, forecasts } · 400 { error, fieldErrors } · 429/502/503 { error }
+ * Replies: 200 { itinerary, briefs, review, forecasts } · 400 { error, fieldErrors } · 429/502/503 { error }
  */
 export async function POST(request: Request) {
   // 1. Never trust the browser: check the request with the same schema as the form.
@@ -89,12 +97,63 @@ export async function POST(request: Request) {
 
     // 4. The composer writes the plan from the briefs (with whatever time is
     //    left), and code makes each day follow the Logistics route.
-    const itinerary = await composeItinerary(trip, briefs, {
+    let itinerary = await composeItinerary(trip, briefs, {
       signal: deadline.signal(),
       timeoutMs: deadline.left(),
     });
 
-    // 5. The forecast for each day card. Never fails the plan: at worst each
+    // 5. The critic reviews the plan. If it finds problems, the composer
+    //    revises once (if there's time), then we stop: no second review. The
+    //    review never fails the plan.
+    const unavailable = (note: string): CriticReview => ({ checks: [], fixes: [], outcome: "unavailable", note });
+    let review: CriticReview;
+    if (deadline.left() < CRITIC_MIN_MS) {
+      review = unavailable("The planning took most of the time, so there wasn't time to review it.");
+    } else {
+      try {
+        const first = await reviewPlan(trip, itinerary, briefs, {
+          signal: deadline.signal(),
+          timeoutMs: Math.min(CRITIC_MAX_MS, deadline.left()),
+        });
+        if (!first.needsFix) {
+          review = { checks: first.checks, fixes: [], outcome: "passed", note: null };
+        } else if (deadline.left() < REVISION_MIN_MS) {
+          review = {
+            checks: first.checks,
+            fixes: first.fixes,
+            outcome: "notes only",
+            note: "There wasn't time to revise the plan, so the reviewer's fixes are listed here instead.",
+          };
+        } else {
+          try {
+            itinerary = await composeItinerary(trip, briefs, {
+              signal: deadline.signal(),
+              timeoutMs: deadline.left(),
+              revision: { plan: itinerary, fixes: first.fixes },
+            });
+            // Code's checks again, on the final plan; the critic's were on the first draft.
+            const final = codeChecks(trip, itinerary, briefs);
+            review = {
+              checks: first.checks.map((c) => final.find((f) => f.id === c.id) ?? c),
+              fixes: first.fixes,
+              outcome: "revised",
+              note: "The plan was revised once with these fixes. The reviewer's checks were on the first draft; code's checks are on the final plan.",
+            };
+          } catch {
+            review = {
+              checks: first.checks,
+              fixes: first.fixes,
+              outcome: "notes only",
+              note: "The revision didn't finish, so here's the first plan with the reviewer's fixes as notes.",
+            };
+          }
+        }
+      } catch {
+        review = unavailable("The reviewer didn't answer in time.");
+      }
+    }
+
+    // 6. The forecast for each day card. Never fails the plan: at worst each
     //    card just has no weather line.
     const skipped = () => ({
       days: itinerary.days.map(() => null),
@@ -105,7 +164,7 @@ export async function POST(request: Request) {
         ? await withinTime(forecastsForPlan(trip, itinerary), deadline.left(), skipped)
         : skipped();
 
-    return Response.json({ itinerary, briefs, forecasts });
+    return Response.json({ itinerary, briefs, review, forecasts });
   } catch (error) {
     return Response.json({ error: describePlanError(error) }, { status: 502 });
   }

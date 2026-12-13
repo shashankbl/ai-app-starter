@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { FESTIVAL_DATES_CAVEAT, type AgentBriefs, type LogisticsBrief } from "@/lib/agents/briefs";
+import { FESTIVAL_DATES_CAVEAT, type AgentBriefs, type CriticReview, type LogisticsBrief } from "@/lib/agents/briefs";
+import { PLAN_CHECKS } from "@/lib/agents/plan-checks";
 import { convertedText, type ShowIn } from "@/lib/currency";
 import { weatherIcon } from "@/lib/forecast";
 import { formatINR } from "@/lib/format";
@@ -67,7 +68,62 @@ function Pill({ className, children }: { className: string; children: ReactNode 
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${className}`}>{children}</span>;
 }
 
-export function HowPlanWasMade({ briefs, showIn = null }: { briefs: AgentBriefs; showIn?: ShowIn }) {
+const OUTCOME_TEXT: Record<CriticReview["outcome"], { badge: string; style: string }> = {
+  passed: { badge: "Passed first time", style: "bg-emerald-400/20 text-emerald-200" },
+  revised: { badge: "Revised once", style: "bg-sky-400/20 text-sky-200" },
+  "notes only": { badge: "Notes from the reviewer", style: "bg-amber-400/20 text-amber-200" },
+  unavailable: { badge: "Review unavailable for this plan", style: "bg-white/10 text-white/70" },
+};
+
+function Review({ review }: { review: CriticReview }) {
+  const outcome = OUTCOME_TEXT[review.outcome];
+  return (
+    <Part icon="🔍" title="Review">
+      <p>
+        <Pill className={outcome.style}>{outcome.badge}</Pill>
+        {review.note && <span className="ml-2 text-white/70">{review.note}</span>}
+      </p>
+      {review.checks.length > 0 && (
+        <ul className="space-y-1">
+          {review.checks.map((c) => (
+            <li key={c.id}>
+              <span aria-hidden="true" className={c.result === "pass" ? "text-emerald-300" : "text-rose-300"}>
+                {c.result === "pass" ? "✓" : "✗"}{" "}
+              </span>
+              <span className="sr-only">{c.result === "pass" ? "Passed: " : "Failed: "}</span>
+              <span className="text-white">{PLAN_CHECKS.find((p) => p.id === c.id)?.label}</span>
+              <span className="text-white/60">
+                {" "}
+                {c.note} ({c.by === "code" ? "checked by code" : "reviewer"})
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {review.fixes.length > 0 && (
+        <div>
+          <Label>{review.outcome === "revised" ? "Fixes made" : "Fixes the reviewer suggested"}</Label>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            {review.fixes.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Part>
+  );
+}
+
+export function HowPlanWasMade({
+  briefs,
+  review = null,
+  showIn = null,
+}: {
+  briefs: AgentBriefs;
+  /** The critic's review; null to leave the Review part out. */
+  review?: CriticReview | null;
+  showIn?: ShowIn;
+}) {
   const { season, logistics, budget, culture } = briefs;
   const inOwnCurrency = (amountINR: number) => (showIn ? ` (${convertedText(amountINR, showIn)})` : "");
 
@@ -78,7 +134,7 @@ export function HowPlanWasMade({ briefs, showIn = null }: { briefs: AgentBriefs;
           ▸
         </span>
         How this plan was made
-        <span className="ml-2 text-sm font-normal text-white/55">four specialists, then a composer</span>
+        <span className="ml-2 text-sm font-normal text-white/55">four specialists, a composer and a reviewer</span>
       </summary>
 
       <div className="space-y-4 px-5 pb-5">
@@ -251,6 +307,8 @@ export function HowPlanWasMade({ briefs, showIn = null }: { briefs: AgentBriefs;
             {culture.foods.map((f) => `${f.dish} (${f.city})`).join(" · ")}
           </p>
         </Part>
+
+        {review && <Review review={review} />}
       </div>
     </details>
   );

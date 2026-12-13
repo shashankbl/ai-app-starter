@@ -1,6 +1,6 @@
 # Spec: Critic agent and guardrails
 
-**Milestone:** M4 · **Status:** Part B approved (Part A still draft) · Spec 6 ([overview](m4-agents-overview.md)) · Part A needs specs 4 and 5 built first; Part B can be built any time
+**Milestone:** M4 · **Status:** Approved (Part B built; Part A in progress) · Spec 6 ([overview](m4-agents-overview.md)) · Part A needs specs 4 and 5 built first; Part B can be built any time
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -103,17 +103,17 @@
 - [x] Commit and push.
 
 **Part A: critic** (after spec 5)
-- [ ] Add `lib/agents/plan-checks.ts`, the "🧭 Plan quality" section in `docs/critic-checklist.md`, and the `CriticReview` schema. Run `npm run build`.
-- [ ] Add `lib/agents/critic.ts`. Test with a test model: all-pass gives `passed`, a fail produces fixes, and code's checks override the model. Run `npm run build`.
-- [ ] Add the critic, the single revision and the deadline to the itinerary route. Test the whole loop with test models:
+- [x] Add `lib/agents/plan-checks.ts`, the "🧭 Plan quality" section in `docs/critic-checklist.md`, and the `CriticReview` schema. Run `npm run build`.
+- [x] Add `lib/agents/critic.ts`. Test with a test model: all-pass gives `passed`, a fail produces fixes, and code's checks override the model. Run `npm run build`.
+- [x] Add the critic, the single revision and the deadline to the itinerary route. Test the whole loop with test models:
   - a pass
   - one revision, and no second revision
   - a critic failure, which still returns the plan
   - too little time for a revision
 
   Run `npm run build`.
-- [ ] Add the Review section to "How this plan was made" and the loading text, and add the critic and the "fix once" loop to the How it works page and flowchart. Run `npm run lint` and `npm run build`.
-- [ ] Commit and push.
+- [x] Add the Review section to "How this plan was made" and the loading text, and add the critic and the "fix once" loop to the How it works page and flowchart. Run `npm run lint` and `npm run build`.
+- [x] Commit and push.
 
 ## 6. Check
 - [ ] Every line in "Done when" is true

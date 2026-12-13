@@ -37,17 +37,29 @@ export function applyRoute(request: TripRequest, itinerary: Itinerary, logistics
   };
 }
 
-/** Asks Gemini to write the plan from the briefs, then makes it follow the route. */
+/**
+ * Asks Gemini to write the plan from the briefs, then makes it follow the
+ * route. With `revision`, it rewrites its first draft to address the
+ * reviewer's fixes (this happens at most once per plan).
+ */
 export async function composeItinerary(
   request: TripRequest,
   briefs: AgentBriefs,
-  options: { signal?: AbortSignal; timeoutMs?: number } = {},
+  options: {
+    signal?: AbortSignal;
+    timeoutMs?: number;
+    revision?: { plan: Itinerary; fixes: string[] };
+  } = {},
 ): Promise<Itinerary> {
+  const { revision } = options;
+  const revise = revision
+    ? `\n\nYour first draft (JSON):\n${JSON.stringify(revision.plan)}\n\nA reviewer asked for these fixes:\n${revision.fixes.map((f) => `- ${f}`).join("\n")}\n\nRewrite the plan so that each fix is addressed. Keep everything else that already works, and keep following the Logistics route.`
+    : "";
   const itinerary = await runAgent({
     name: "composer",
     schema: Itinerary,
     system: `${TRAVEL_PLANNER_SYSTEM_PROMPT}\n\n${STRUCTURED_OUTPUT_RULES}\n\n${COMPOSER_RULES}`,
-    prompt: `${buildTripPrompt(request)}\n\nSpecialist briefs (JSON):\n${JSON.stringify(briefs)}`,
+    prompt: `${buildTripPrompt(request)}\n\nSpecialist briefs (JSON):\n${JSON.stringify(briefs)}${revise}`,
     maxOutputTokens: 8000,
     timeoutMs: options.timeoutMs,
     signal: options.signal,

@@ -128,6 +128,8 @@ flowchart TB
     end
     M["Composer agent · Gemini<br/>writes the Itinerary from the four briefs"]
     Q{"Code checks<br/>right number of days?<br/>cities and travel copied from the route"}
+    CR{"Critic agent · Gemini<br/>8 plan checks, 3 by code<br/>all pass?"}
+    RV["Composer revises once<br/>with the fixes, then stops"]
     F["Code adds each day's forecast<br/>Open-Meteo · trips within 16 days"]
   end
 
@@ -146,19 +148,23 @@ flowchart TB
   Specialists -- "an agent fails or is too slow · 502 names it" --> X
   M --> Q
   Q -- "no · 502" --> X
-  Q -- "yes" --> F
+  Q -- "yes" --> CR
+  CR -- "yes" --> F
+  CR -- "no, time left" --> RV
+  CR -- "no time, or critic fails · fixes become notes" --> F
+  RV --> F
   F --> V
   X -- "Try again" --> L
   V -- "Change a field, plan again" --> A
 
   classDef built fill:#ffffff,stroke:#1c1917,stroke-width:1.5px,color:#1c1917
   classDef planned fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,stroke-dasharray:5 4,color:#1c1917
-  class A,C,E,L,V,X,R,K,RL,S1,S2,S3,S4,M,Q,F built
+  class A,C,E,L,V,X,R,K,RL,S1,S2,S3,S4,M,Q,CR,RV,F built
 </pre>
   </div>
   <ul class="legend" aria-label="Legend">
-    <li><span class="swatch"></span>Built (M1 trip form, M2 plans and day cards, M3 chat and currencies, M4 specialist agents)</li>
-    <li><span class="swatch planned"></span>Planned (the critic agent, spec 6 part A)</li>
+    <li><span class="swatch"></span>Built (M1 trip form, M2 plans and day cards, M3 chat and currencies, M4 specialist agents and critic)</li>
+    <li><span class="swatch planned"></span>Planned (none right now)</li>
   </ul>
 
   <h2>Step by step</h2>
@@ -168,6 +174,7 @@ flowchart TB
     <li><strong>The server checks it again.</strong> Anyone can send a request straight to the API, so the server never trusts the browser and runs the same schema.</li>
     <li><strong>Four specialist agents work at the same time.</strong> Season (with a real forecast via <code>getWeather</code>), logistics (road times via <code>getTravelTime</code> and OSRM), budget (code does the sums) and culture each return a typed brief. If one fails, the others are stopped and the message names it.</li>
     <li><strong>The composer writes the plan.</strong> One more Gemini call turns the four briefs into the <code>Itinerary</code> shape. Code then checks the day count and copies each day's city and travel from the logistics route.</li>
+    <li><strong>The critic reviews the plan.</strong> Code settles three checks (days, route, budget) and the critic agent judges five more. If any fail and there's time, the composer revises the plan once with the fixes, then stops. Otherwise the fixes are shown as notes.</li>
     <li><strong>Code adds the forecasts.</strong> For trips within 16 days, each day card gets that day's weather from Open-Meteo.</li>
     <li><strong>The browser draws the plan.</strong> One card per day, with costs marked as estimates, the total compared to your budget, and a closed "How this plan was made" section showing each agent's brief.</li>
   </ol>
@@ -187,6 +194,7 @@ flowchart TB
       <tr><td>Specialist agents and their briefs</td><td><code>lib/agents/season.ts</code>, <code>logistics.ts</code>, <code>budget.ts</code>, <code>culture.ts</code><br><code>lib/agents/briefs.ts</code>, <code>run-agent.ts</code></td><td><span class="tag built">Built · M4</span></td></tr>
       <tr><td>Tools</td><td><code>lib/geocode.ts</code>, <code>lib/weather.ts</code>, <code>lib/travel-time.ts</code></td><td><span class="tag built">Built · M4</span></td></tr>
       <tr><td>Composer, pipeline, forecasts</td><td><code>lib/agents/compose.ts</code>, <code>app/api/itinerary/route.ts</code><br><code>lib/day-forecasts.ts</code></td><td><span class="tag built">Built · M4</span></td></tr>
+      <tr><td>Critic and the one revision</td><td><code>lib/agents/critic.ts</code>, <code>lib/agents/plan-checks.ts</code></td><td><span class="tag built">Built · M4</span></td></tr>
       <tr><td>How this plan was made</td><td><code>components/how-plan-was-made.tsx</code></td><td><span class="tag built">Built · M4</span></td></tr>
     </tbody>
   </table>

@@ -155,6 +155,23 @@ export function AgentFlowchart() {
           />
         </li>
 
+        <li className="mx-auto max-w-md">
+          <Down />
+          <Box
+            node={{
+              kind: "agent",
+              title: "Critic agent",
+              detail: "Reviews the plan on 8 checks (3 settled by code); code decides pass or fix",
+              status: pipeline,
+            }}
+          />
+          <p className="mt-2 rounded-lg border border-dashed border-amber-300/40 px-3 py-2 text-center text-xs text-amber-100/90">
+            <span aria-hidden="true">↺ </span>
+            Problems found? The composer revises the plan <span className="font-semibold">once</span> with the
+            fixes, then it stops: no second review. If time is short, the fixes are shown as notes instead.
+          </p>
+        </li>
+
         <li className="mx-auto max-w-xl">
           <Down />
           <div className="grid gap-3 sm:grid-cols-2">

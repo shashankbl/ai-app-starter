@@ -128,8 +128,8 @@ ai-app-starter/
 │   ├── chat.ts               # The chat's Zod schemas and limits
 │   ├── currency.ts           # convertCurrency: rupees → USD, EUR… (shared, no network)
 │   ├── exchange-rates.ts     # Fetches and caches the rates from Frankfurter (server only)
-│   ├── agents/               # The M4 agents: season, logistics, budget, culture, compose,
-│   │                         #   their briefs (Zod) and runAgent (step and tool-call limits)
+│   ├── agents/               # The M4 agents: season, logistics, budget, culture, compose, critic,
+│   │                         #   their briefs (Zod), the plan checks and runAgent (step and tool-call limits)
 │   ├── geocode.ts            # geocodeCity: city → coordinates and state (Open-Meteo)
 │   ├── weather.ts            # getWeather tool: daily forecast for the trip's dates (Open-Meteo)
 │   ├── travel-time.ts        # getTravelTime tool: road routes (OSRM) and reference data

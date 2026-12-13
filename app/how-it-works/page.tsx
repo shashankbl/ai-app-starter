@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     title: "Specialist agents plan it",
-    text: "Four AI agents work at the same time on the season, the route, the budget and the culture. A composer writes the day-by-day plan from their notes, and code checks it before you see it.",
+    text: "Four AI agents work at the same time on the season, the route, the budget and the culture. A composer writes the day-by-day plan from their notes, and a reviewer checks it; if it finds problems, the plan is revised once before you see it.",
   },
   {
     title: "You get day cards",
@@ -145,7 +145,8 @@ export default function HowItWorksPage() {
           </h2>
           <p className="mt-3 max-w-2xl text-white/80">
             The planner is a team of AI agents. Several specialists work at the same time, each with its
-            own tools; one composer combines their work; and code checks the result before you see it.
+            own tools; one composer combines their work; then a critic reviews the plan, and the composer
+            fixes it once if needed. Code checks the result at every step.
             Open <span className="font-medium text-white">How this plan was made</span> under any plan to
             see what each one decided.
           </p>

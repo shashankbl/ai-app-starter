@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CRITIC_CHECK_IDS, PLAN_CHECK_IDS } from "@/lib/agents/plan-checks";
 import { Travel } from "@/lib/itinerary";
 import { INTERESTS, MONTHS } from "@/lib/trip-request";
 
@@ -245,3 +246,49 @@ export const AgentBriefs = z.object({
 });
 
 export type AgentBriefs = z.infer<typeof AgentBriefs>;
+
+// ── Critic agent ───────────────────────────────────────────────────────────
+
+/** What the critic's model writes: a result for each check it judges, and fixes. */
+export const CriticJudgement = z.object({
+  checks: z
+    .array(
+      z.object({
+        // Any text: entries for checks the critic wasn't asked about are
+        // ignored by code rather than failing the whole review.
+        id: z.string().describe(`One of: ${CRITIC_CHECK_IDS.join(", ")}`),
+        result: z.enum(["pass", "fail"]),
+        note: z.string().describe("One short sentence: what's good, or what's wrong and on which day"),
+      }),
+    )
+    .describe("One entry for each check you were asked to judge"),
+  fixes: z
+    .array(z.string())
+    .describe("Up to 5 concrete fixes for the failed checks, each naming the day, e.g. 'Day 3: the 7 h drive leaves no time for Amber Fort; move it to day 4 morning'"),
+});
+
+export const REVIEW_OUTCOMES = ["passed", "revised", "notes only", "unavailable"] as const;
+
+/** The review shown in "How this plan was made", after code has merged in its own checks. */
+export const CriticReview = z.object({
+  checks: z.array(
+    z.object({
+      id: z.enum(PLAN_CHECK_IDS),
+      result: z.enum(["pass", "fail"]),
+      note: z.string().max(300),
+      by: z.enum(["code", "critic"]),
+    }),
+  ),
+  fixes: z.array(z.string().min(1).max(300)).max(5),
+  /**
+   * passed: every check passed. revised: the composer rewrote the plan once
+   * with the fixes. notes only: there were fixes but no time (or the rewrite
+   * failed), so they're shown as notes. unavailable: the review didn't run.
+   */
+  outcome: z.enum(REVIEW_OUTCOMES),
+  /** Anything else the traveller should know about the review, e.g. why it was skipped. */
+  note: z.string().max(300).nullable(),
+});
+
+export type CriticJudgement = z.infer<typeof CriticJudgement>;
+export type CriticReview = z.infer<typeof CriticReview>;

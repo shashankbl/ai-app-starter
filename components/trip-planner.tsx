@@ -6,7 +6,7 @@ import { PlanPlaceholder } from "@/components/plan-placeholder";
 import { TripChat } from "@/components/trip-chat";
 import { TripForm } from "@/components/trip-form";
 import { ExchangeRates, type DisplayCurrency, type ShowIn } from "@/lib/currency";
-import { AgentBriefs } from "@/lib/agents/briefs";
+import { AgentBriefs, CriticReview } from "@/lib/agents/briefs";
 import { PlanForecasts } from "@/lib/forecast";
 import { Itinerary } from "@/lib/itinerary";
 import type { TripRequest } from "@/lib/trip-request";
@@ -20,6 +20,7 @@ type PlannerState =
       itinerary: Itinerary;
       forecasts: PlanForecasts | null;
       briefs: AgentBriefs | null;
+      review: CriticReview | null;
     }
   | { status: "error"; request: TripRequest; message: string };
 
@@ -121,6 +122,7 @@ export function TripPlanner() {
       // plan without them.
       const forecasts = PlanForecasts.safeParse(data.forecasts);
       const briefs = AgentBriefs.safeParse(data.briefs);
+      const review = CriticReview.safeParse(data.review);
       setState({
         status: "done",
         request,
@@ -130,6 +132,7 @@ export function TripPlanner() {
             ? forecasts.data
             : null,
         briefs: briefs.success ? briefs.data : null,
+        review: review.success ? review.data : null,
       });
     } catch {
       setState({
@@ -192,6 +195,7 @@ export function TripPlanner() {
             showIn={showIn}
             forecasts={state.forecasts}
             briefs={state.briefs}
+            review={state.review}
           />
         )}
       </section>

@@ -22,6 +22,19 @@ Run through this before you call a change done, whether a person or an AI assist
 - [ ] Plans are realistic: travel time between stops fits in the day, and the season suits the place
 - [ ] The prompt tells the model what to do when it doesn't know
 
+## 🧭 Plan quality (checked in every plan by the critic agent)
+
+The critic reviews each plan against these before the traveller sees it, and the composer revises the plan once if any fail. The list lives in code in `lib/agents/plan-checks.ts`: keep the two in step.
+
+- [ ] Exactly the days asked for, starting in the first city named *(checked by code)*
+- [ ] Each day's city and travel match the Logistics route *(checked by code)*
+- [ ] The estimated total is within the budget *(checked by code)*
+- [ ] Travel time leaves room for that day's activities
+- [ ] Activities suit the weather; places rated "avoid" are flagged
+- [ ] The pace suits the seniors, kids and mobility notes
+- [ ] Every interest picked shows up in the days
+- [ ] No prices or timetables stated as facts; uncertain things marked approximate
+
 ## 🧑‍💻 Code health
 
 - [ ] The model ID comes from `lib/model.ts`
