@@ -1,6 +1,6 @@
 # Spec: Critic agent and guardrails
 
-**Milestone:** M4 · **Status:** Approved (Part B built; Part A in progress) · Spec 6 ([overview](m4-agents-overview.md)) · Part A needs specs 4 and 5 built first; Part B can be built any time
+**Milestone:** M4 · **Status:** Done · Spec 6 ([overview](m4-agents-overview.md)) · Part A needs specs 4 and 5 built first; Part B can be built any time
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -11,17 +11,17 @@
 ## 2. Done when
 
 **Part A: critic**
-- [ ] While planning, the loading text adds *"…then a reviewer checks the plan."*
-- [ ] In **How this plan was made**, a **Review** section lists each plan check with ✓ or ✗ and a short note. It then says either **Passed first time**, or **Revised once** followed by the fixes that were made.
-- [ ] When the review finds problems, I get the revised plan. There is never more than one revision.
-- [ ] If the reviewer fails or runs out of time, I still get the plan, with *"Review unavailable for this plan"* in the Review section.
-- [ ] If there isn't enough time left for a revision, I get the first plan, and the reviewer's fixes appear as notes in the Review section instead of being lost.
+- [x] While planning, the loading text adds *"…then a reviewer checks the plan."*
+- [x] In **How this plan was made**, a **Review** section lists each plan check with ✓ or ✗ and a short note. It then says either **Passed first time**, or **Revised once** followed by the fixes that were made.
+- [x] When the review finds problems, I get the revised plan. There is never more than one revision.
+- [x] If the reviewer fails or runs out of time, I still get the plan, with *"Review unavailable for this plan"* in the Review section.
+- [x] If there isn't enough time left for a revision, I get the first plan, and the reviewer's fixes appear as notes in the Review section instead of being lost.
 
 **Part B: guardrails**
-- [ ] If I plan more than 5 trips in 10 minutes, I see *"You've planned 5 trips in the last 10 minutes. Please try again in about 4 minutes."* My form stays filled in. The chat and the city-fact button have their own limits and similar messages.
-- [ ] No plan is cut off by the platform. If time runs short, the slower optional steps (the revision, then the forecasts) are skipped, with a note.
-- [ ] Every agent stops after a fixed number of steps and tool calls. The tests show that a model trying to call a tool 30 times gets an answer after the limit, without 30 calls to the outside service.
-- [ ] The How it works page explains the reviewer, the revision loop and the limits, and its flowchart shows the critic and the "fix once" loop.
+- [x] If I plan more than 5 trips in 10 minutes, I see *"You've planned 5 trips in the last 10 minutes. Please try again in about 4 minutes."* My form stays filled in. The chat and the city-fact button have their own limits and similar messages.
+- [x] No plan is cut off by the platform. If time runs short, the slower optional steps (the revision, then the forecasts) are skipped, with a note.
+- [x] Every agent stops after a fixed number of steps and tool calls. The tests show that a model trying to call a tool 30 times gets an answer after the limit, without 30 calls to the outside service.
+- [x] The How it works page explains the reviewer, the revision loop and the limits, and its flowchart shows the critic and the "fix once" loop.
 
 ## 3. Not now
 - More than one revision, or reviewing the revised plan again (your request: "run the composer once more with the fixes, then stop")
@@ -116,7 +116,7 @@
 - [x] Commit and push.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes, including the new "Plan quality" section
-- [ ] `npm run lint` and `npm run build` pass, with no key set and with no network
-- [ ] Tried on the live link: a normal trip, a trip designed to fail review (for example 4 cities in 3 days with a senior), and 6 plans in a row to see the limit
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes, including the new "Plan quality" section
+- [x] `npm run lint` and `npm run build` pass, with no key set and with no network
+- [x] Tried on the live link: a normal trip, a trip designed to fail review (for example 4 cities in 3 days with a senior), and 6 plans in a row to see the limit

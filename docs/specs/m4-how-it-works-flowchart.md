@@ -1,6 +1,6 @@
 # Spec: Agentic flowchart on the How it works page
 
-**Milestone:** M4 · **Status:** Approved · Follows [m4-how-it-works-page.md](m4-how-it-works-page.md) (Done)
+**Milestone:** M4 · **Status:** Done · Follows [m4-how-it-works-page.md](m4-how-it-works-page.md) (Done)
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -8,7 +8,7 @@
 As a traveller or workshop participant, I want to see the agentic pattern behind my plan as a flowchart: specialist agents working in parallel, the tools they call, and a composer that brings their work together. That way I understand how the planner reaches its answers and where each piece of information comes from.
 
 ## 2. Done when
-- [ ] The How it works page has a section titled **How the planner thinks**, with a flowchart:
+- [x] The How it works page has a section titled **How the planner thinks**, with a flowchart:
   - **Trip form → Our server checks it**
   - then four **specialist agents side by side**: Season, Logistics, Budget, Culture
   - each agent shows the **tools** it calls and the outside service behind each tool:
@@ -17,9 +17,9 @@ As a traveller or workshop participant, I want to see the agentic pattern behind
     - Budget: arithmetic done by code
     - Culture: no tools
   - then their four briefs flow into the **Composer**, then **Code checks** (day count, route copied from Logistics), then **Day cards** and **How this plan was made**
-- [ ] A short legend explains the box types: **agent (Gemini)**, **tool**, **outside service**, **code**.
-- [ ] Each part of the flowchart says whether it's **live** or **coming soon**, and stays truthful as specs 1–5 ship. Today only the plain "Gemini writes the plan" path is live.
-- [ ] On a laptop the agents sit side by side. On a phone the chart runs top to bottom, the agents stack, and nothing overflows. The text stays real text that can be read aloud, not a picture of text.
+- [x] A short legend explains the box types: **agent (Gemini)**, **tool**, **outside service**, **code**.
+- [x] Each part of the flowchart says whether it's **live** or **coming soon**, and stays truthful as specs 1–5 ship. Today only the plain "Gemini writes the plan" path is live.
+- [x] On a laptop the agents sit side by side. On a phone the chart runs top to bottom, the agents stack, and nothing overflows. The text stays real text that can be read aloud, not a picture of text.
 
 ## 3. Not now
 - Animation, or showing live progress while a plan is being made
@@ -48,7 +48,7 @@ As a traveller or workshop participant, I want to see the agentic pattern behind
 - [x] Check the served page at laptop and phone widths: every label from "Done when" is present, and the badges are right for today.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass, with no key set
-- [ ] Checked at phone width (about 390px) and on a laptop
+- [x] Checked at phone width (about 390px) and on a laptop

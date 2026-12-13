@@ -12,7 +12,7 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     milestone: "M4",
-    title: "Specialist planners (in progress)",
+    title: "Specialist planners",
     changes: [
       "Plans are now made by four specialist agents working at the same time (season, route, budget, culture), then a composer writes the day-by-day plan from their briefs",
       "Agents use tools: getWeather (Open-Meteo forecasts) and getTravelTime (OSRM road routes); code checks every route and does every sum",
