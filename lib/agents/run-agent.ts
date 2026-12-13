@@ -21,6 +21,16 @@ export const AGENT_STEP_LIMITS = {
   critic: 1,
 } as const;
 
+/** How each agent is named in messages to the traveller. */
+export const AGENT_LABELS: Record<keyof typeof AGENT_STEP_LIMITS, string> = {
+  season: "season planner",
+  logistics: "route planner",
+  budget: "budget planner",
+  culture: "culture planner",
+  composer: "plan writer",
+  critic: "reviewer",
+};
+
 /** No agent may make more tool calls than this in one plan, however it asks. */
 export const MAX_TOOL_CALLS_PER_AGENT = 8;
 

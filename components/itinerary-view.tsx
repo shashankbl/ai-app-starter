@@ -1,4 +1,6 @@
 import { DayCard } from "@/components/day-card";
+import { HowPlanWasMade } from "@/components/how-plan-was-made";
+import type { AgentBriefs } from "@/lib/agents/briefs";
 import { TripSummary } from "@/components/trip-summary";
 import { convertedText, describeRate, formatRateDate, type ShowIn } from "@/lib/currency";
 import type { PlanForecasts } from "@/lib/forecast";
@@ -16,6 +18,7 @@ export function ItineraryView({
   onEditTrip,
   showIn = null,
   forecasts = null,
+  briefs = null,
 }: {
   itinerary: Itinerary;
   request: TripRequest;
@@ -23,6 +26,8 @@ export function ItineraryView({
   showIn?: ShowIn;
   /** One forecast (or null) per day, plus a note; null if there are none to show. */
   forecasts?: PlanForecasts | null;
+  /** What each specialist agent decided; null to leave the section out. */
+  briefs?: AgentBriefs | null;
   /** Scrolls back to the form. Phones only: on wide screens it's alongside. */
   onEditTrip: () => void;
 }) {
@@ -91,6 +96,8 @@ export function ItineraryView({
           </ul>
         </div>
       )}
+
+      {briefs && <HowPlanWasMade briefs={briefs} showIn={showIn} />}
 
       <button
         type="button"

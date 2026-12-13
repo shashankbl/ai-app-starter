@@ -1,6 +1,6 @@
 # Spec: Composer and agent pipeline
 
-**Milestone:** M4 · **Status:** Draft · Spec 5 of 5 ([overview](m4-agents-overview.md)) · Needs specs 1–4 built first
+**Milestone:** M4 · **Status:** Approved · Spec 5 of 5 ([overview](m4-agents-overview.md)) · Needs specs 1–4 built first
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -68,26 +68,26 @@ As a traveller, I want my plan to come from specialists who each think hard abou
 - **Data shapes:** the `Itinerary` is unchanged, so the cards, chat and currency conversion need no changes. The new `AgentBriefs` combines the four brief schemas from specs 1–4.
 
 ## 5. Tasks
-- [ ] Check the Vercel function time limit for your plan (you'll confirm it in the Vercel dashboard), and raise the itinerary route's `maxDuration` and `DEADLINE_MS` to fit (spec 6 suggests 120 s).
-- [ ] Add `lib/agents/compose.ts`. Test it with the AI SDK's test model:
+- [x] Check the Vercel function time limit for your plan (you'll confirm it in the Vercel dashboard), and raise the itinerary route's `maxDuration` and `DEADLINE_MS` to fit (spec 6 suggests 120 s). *(Not confirmed yet, so the route stays at 60 s: specialists get 22 s each, running at the same time, and the composer the rest of a 50 s budget. Raise both numbers together once you've checked the dashboard.)*
+- [x] Add `lib/agents/compose.ts`. Test it with the AI SDK's test model:
   - The briefs reach the prompt.
   - A composed day with the wrong city is corrected from the route.
   - The wrong number of days is rejected.
 
   Run `npm run build`.
-- [ ] Switch `app/api/itinerary/route.ts` to the agent pipeline. Also check that a malformed row in `data/india-travel-times.json` now fails `npm run build` (left over from spec 2). Test the whole route with a test model that answers as each specialist:
+- [x] Switch `app/api/itinerary/route.ts` to the agent pipeline. Also check that a malformed row in `data/india-travel-times.json` now fails `npm run build` (left over from spec 2). Test the whole route with a test model that answers as each specialist:
   - A good run returns `{ itinerary, briefs }`.
   - A failing budget agent gives *"The budget planner didn't answer…"* and stops the others.
   - The 400 and 503 answers are unchanged.
 
   Run `npm run build`.
-- [ ] Browser side: check `briefs`, add the new loading text, and add the **How this plan was made** section (with converted budget amounts). Check it with a render script. Run `npm run build`.
-- [ ] Update the flowchart in `docs/workflow.html`, the How it works page (step 3 and the sources table), the changelog and the README. Run `npm run lint` and `npm run build`.
+- [x] Browser side: check `briefs`, add the new loading text, and add the **How this plan was made** section (with converted budget amounts). Check it with a render script. Run `npm run build`.
+- [x] Update the flowchart in `docs/workflow.html`, the How it works page (step 3 and the sources table), the changelog and the README. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
 - [ ] Every line in "Done when" is true, along with the "Done when" lines of specs 1–4
 - [ ] `docs/critic-checklist.md` passes. The "data/*.json" item is a known gap.
-- [ ] `npm run lint` and `npm run build` pass, with no key set, and the browser bundle has no prompts
+- [x] `npm run lint` and `npm run build` pass, with no key set, and the browser bundle has no prompts
 - [ ] Tried on the live link with:
   - the example trip
   - a trip starting within 16 days (so there's a forecast)

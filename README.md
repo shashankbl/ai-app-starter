@@ -111,6 +111,7 @@ ai-app-starter/
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
+│       ├── itinerary/route.ts # POST /api/itinerary: four agents + composer write the plan (server only)
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
 │       ├── city-fact/route.ts # POST /api/city-fact: asks Gemini for a city fact (server only)
 │       ├── chat/route.ts     # POST /api/chat: streams answers about your trip (server only)
@@ -118,6 +119,8 @@ ai-app-starter/
 ├── components/
 │   ├── city-fact-button.tsx  # "Tell me about an Indian city" button (runs in the browser)
 │   ├── trip-chat.tsx         # "Ask about your trip" chat: reads the streamed answer (browser)
+│   ├── how-plan-was-made.tsx # "How this plan was made": each agent's brief, under the plan
+│   ├── agent-flowchart.tsx   # The agent flowchart on /how-it-works
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
@@ -125,8 +128,17 @@ ai-app-starter/
 │   ├── chat.ts               # The chat's Zod schemas and limits
 │   ├── currency.ts           # convertCurrency: rupees → USD, EUR… (shared, no network)
 │   ├── exchange-rates.ts     # Fetches and caches the rates from Frankfurter (server only)
+│   ├── agents/               # The M4 agents: season, logistics, budget, culture, compose,
+│   │                         #   their briefs (Zod) and runAgent (step and tool-call limits)
+│   ├── geocode.ts            # geocodeCity: city → coordinates and state (Open-Meteo)
+│   ├── weather.ts            # getWeather tool: daily forecast for the trip's dates (Open-Meteo)
+│   ├── travel-time.ts        # getTravelTime tool: road routes (OSRM) and reference data
+│   ├── day-forecasts.ts      # The forecast for each day card
+│   ├── rate-limit.ts         # Per-visitor limits for the Gemini routes
+│   ├── deadline.ts           # Time budgets, so a route always answers in time
 │   └── changelog.ts          # The changelog entries shown on /changelog
-├── data/                     # Reference data: travel times and seasons (from M1)
+├── data/                     # Reference data, checked with Zod when it loads
+│   └── india-travel-times.json # Reviewed train and flight times (empty until rows are added)
 ├── docs/
 │   ├── spec-template.md      # One-page spec: copy it for every new feature
 │   ├── specs/                # Your specs live here (README.md explains how)

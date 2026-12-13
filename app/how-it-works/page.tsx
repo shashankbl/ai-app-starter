@@ -22,8 +22,8 @@ const STEPS = [
     text: "The form is checked in your browser and again on our server, so only complete, sensible trips go any further.",
   },
   {
-    title: "Gemini writes the plan",
-    text: "Our server asks Google's Gemini model for a day-by-day plan in a fixed shape. It checks the reply has that shape and exactly the number of days you asked for.",
+    title: "Specialist agents plan it",
+    text: "Four AI agents work at the same time on the season, the route, the budget and the culture. A composer writes the day-by-day plan from their notes, and code checks it before you see it.",
   },
   {
     title: "You get day cards",
@@ -66,7 +66,12 @@ const SOURCES = [
     trust: "Rough estimates for your whole group, never quoted prices.",
   },
   {
-    what: "Travel times and the best season",
+    what: "Road distances and driving times",
+    source: "OSRM road routes (free), checked by our server",
+    trust: "Real distances, but times assume empty roads: real journeys usually take longer.",
+  },
+  {
+    what: "Train and flight times, and the best season",
     source: "Gemini's general knowledge",
     trust: "Approximate. Check timetables and the weather before you book.",
   },
@@ -139,9 +144,10 @@ export default function HowItWorksPage() {
             How the planner thinks
           </h2>
           <p className="mt-3 max-w-2xl text-white/80">
-            The planner is being rebuilt as a team of AI agents. Several specialists work at the same
-            time, each with its own tools; one composer combines their work; and code checks the result
-            before you see it.
+            The planner is a team of AI agents. Several specialists work at the same time, each with its
+            own tools; one composer combines their work; and code checks the result before you see it.
+            Open <span className="font-medium text-white">How this plan was made</span> under any plan to
+            see what each one decided.
           </p>
           {!AGENTS_LIVE && (
             <p className="mt-3 max-w-2xl rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white/75">
@@ -225,7 +231,8 @@ export default function HowItWorksPage() {
               Google&apos;s Gemini API terms. Please don&apos;t type anything private into the notes or the chat.
             </li>
             <li>
-              For the weather, Open-Meteo receives the cities in your plan and your trip dates, nothing else.
+              For the weather and road routes, Open-Meteo and OSRM receive the cities in your plan (or their
+              map coordinates) and your trip dates, nothing else.
               Looking up exchange rates sends nothing about you: it&apos;s the same request for everyone.
             </li>
           </ul>

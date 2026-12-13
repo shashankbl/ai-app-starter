@@ -14,6 +14,9 @@ export const changelog: ChangelogEntry[] = [
     milestone: "M4",
     title: "Specialist planners (in progress)",
     changes: [
+      "Plans are now made by four specialist agents working at the same time (season, route, budget, culture), then a composer writes the day-by-day plan from their briefs",
+      "Agents use tools: getWeather (Open-Meteo forecasts) and getTravelTime (OSRM road routes); code checks every route and does every sum",
+      "\"How this plan was made\" under each plan shows what every agent decided",
       "Optional start date in the trip form; picking it sets the month to match",
       "\"How it works\" page, linked from the footer: the steps from form to plan, where the information comes from, and what happens to your details",
       "Weather forecast on each day card when your trip starts within 16 days (Open-Meteo, fetched by code, never retyped by the model)",

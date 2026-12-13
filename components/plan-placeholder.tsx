@@ -20,7 +20,10 @@ export function PlanPlaceholder({ loading = false }: { loading?: boolean }) {
 
   return (
     <div aria-busy="true">
-      <p className="text-sm text-white/75">Planning your trip… this can take up to a minute.</p>
+      <p className="text-sm text-white/75">
+        Four specialist planners are checking seasons, routes, budget and culture, then one writes your
+        plan. This can take up to a minute.
+      </p>
       <div aria-hidden="true" className="mt-4 space-y-4 motion-safe:animate-pulse">
         <div className="h-8 w-2/3 rounded-lg bg-white/15" />
         <div className="h-4 w-full rounded bg-white/10" />

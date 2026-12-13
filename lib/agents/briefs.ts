@@ -233,3 +233,15 @@ export const CultureBrief = z.object({
 
 export type CultureJudgement = z.infer<typeof CultureJudgement>;
 export type CultureBrief = z.infer<typeof CultureBrief>;
+
+// ── All four briefs ────────────────────────────────────────────────────────
+
+/** What the four specialists hand the composer, and what "How this plan was made" shows. */
+export const AgentBriefs = z.object({
+  season: SeasonBrief,
+  logistics: LogisticsBrief,
+  budget: BudgetBrief,
+  culture: CultureBrief,
+});
+
+export type AgentBriefs = z.infer<typeof AgentBriefs>;

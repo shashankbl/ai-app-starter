@@ -8,7 +8,7 @@
  * AGENTS_LIVE to true and the "Coming in M4" badges become "Live".
  */
 
-const AGENTS_LIVE = false;
+const AGENTS_LIVE = true;
 
 type Kind = "step" | "agent" | "tool" | "service" | "code";
 type Status = "live" | "coming";

@@ -6,6 +6,7 @@ import { PlanPlaceholder } from "@/components/plan-placeholder";
 import { TripChat } from "@/components/trip-chat";
 import { TripForm } from "@/components/trip-form";
 import { ExchangeRates, type DisplayCurrency, type ShowIn } from "@/lib/currency";
+import { AgentBriefs } from "@/lib/agents/briefs";
 import { PlanForecasts } from "@/lib/forecast";
 import { Itinerary } from "@/lib/itinerary";
 import type { TripRequest } from "@/lib/trip-request";
@@ -13,7 +14,13 @@ import type { TripRequest } from "@/lib/trip-request";
 type PlannerState =
   | { status: "idle" }
   | { status: "loading"; request: TripRequest }
-  | { status: "done"; request: TripRequest; itinerary: Itinerary; forecasts: PlanForecasts | null }
+  | {
+      status: "done";
+      request: TripRequest;
+      itinerary: Itinerary;
+      forecasts: PlanForecasts | null;
+      briefs: AgentBriefs | null;
+    }
   | { status: "error"; request: TripRequest; message: string };
 
 type RatesState =
@@ -110,8 +117,10 @@ export function TripPlanner() {
         });
         return;
       }
-      // The forecasts are extra: if they don't check out, show the plan without them.
+      // The forecasts and briefs are extra: if they don't check out, show the
+      // plan without them.
       const forecasts = PlanForecasts.safeParse(data.forecasts);
+      const briefs = AgentBriefs.safeParse(data.briefs);
       setState({
         status: "done",
         request,
@@ -120,6 +129,7 @@ export function TripPlanner() {
           forecasts.success && forecasts.data.days.length === itinerary.data.days.length
             ? forecasts.data
             : null,
+        briefs: briefs.success ? briefs.data : null,
       });
     } catch {
       setState({
@@ -181,6 +191,7 @@ export function TripPlanner() {
             onEditTrip={editTrip}
             showIn={showIn}
             forecasts={state.forecasts}
+            briefs={state.briefs}
           />
         )}
       </section>
