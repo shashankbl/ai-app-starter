@@ -1,6 +1,6 @@
 # Spec: Culture agent
 
-**Milestone:** M4 · **Status:** Draft · Spec 4 of 5 ([overview](m4-agents-overview.md))
+**Milestone:** M4 · **Status:** Approved · Spec 4 of 5 ([overview](m4-agents-overview.md))
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -54,8 +54,8 @@ As a traveller, I want my days filled with experiences that match what I care ab
   - **Noted, not rejected:** code lists any interest the traveller picked that has no experience in `missingInterests`. The composer is then told to cover those interests itself.
 
 ## 5. Tasks
-- [ ] Add `CultureBrief` to `lib/agents/briefs.ts`. Run `npm run build`.
-- [ ] Add `lib/agents/culture.ts`. Test it with the AI SDK's test model:
+- [x] Add `CultureBrief` to `lib/agents/briefs.ts`. Run `npm run build`.
+- [x] Add `lib/agents/culture.ts`. Test it with the AI SDK's test model:
   - A good reply passes.
   - An unknown interest tag is rejected.
   - An uncovered interest shows up in `missingInterests`.
@@ -66,4 +66,4 @@ As a traveller, I want my days filled with experiences that match what I care ab
 ## 6. Check
 - [ ] Every line in "Done when" is true (after spec 5)
 - [ ] `docs/critic-checklist.md` passes
-- [ ] `npm run lint` and `npm run build` pass, with no key set
+- [x] `npm run lint` and `npm run build` pass, with no key set

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { Travel } from "@/lib/itinerary";
-import { MONTHS } from "@/lib/trip-request";
+import { INTERESTS, MONTHS } from "@/lib/trip-request";
 
 /**
  * The briefs the planning agents return: one typed object per agent.
@@ -165,3 +165,71 @@ export const BudgetBrief = z.object({
 
 export type BudgetJudgement = z.infer<typeof BudgetJudgement>;
 export type BudgetBrief = z.infer<typeof BudgetBrief>;
+
+// ── Culture agent ──────────────────────────────────────────────────────────
+
+/** Shown next to every festival: their dates move from year to year. */
+export const FESTIVAL_DATES_CAVEAT = "Dates vary each year; check before you go.";
+
+/**
+ * What the culture agent's model writes. Loose except for the interest tags,
+ * which must be one of the form's interests (an unknown tag fails the agent).
+ */
+export const CultureJudgement = z.object({
+  experiences: z
+    .array(
+      z.object({
+        interest: z.enum(INTERESTS).describe("Exactly one of the traveller's interests"),
+        city: z.string().describe("The city where it happens"),
+        title: z.string().describe("A short name, e.g. 'Sunset at Lake Pichola'"),
+        why: z.string().describe("One sentence on why it suits this trip and group"),
+      }),
+    )
+    .describe("3 to 10 experiences that together cover every interest the traveller picked"),
+  festivals: z
+    .array(
+      z.object({
+        name: z.string(),
+        where: z.string(),
+        when: z.string().describe("Roughly when it usually falls, e.g. 'usually mid-November'"),
+        note: z.string().describe("One sentence on what it means for the trip (crowds, closures, a chance to join in)"),
+      }),
+    )
+    .describe("0 to 3 festivals or events that usually fall in the travel month in this region; empty if none worth planning around"),
+  etiquette: z.array(z.string()).describe("2 to 5 respectful, practical etiquette tips"),
+  foods: z
+    .array(z.object({ dish: z.string(), city: z.string() }))
+    .describe("2 to 6 local dishes worth trying, with the city"),
+});
+
+/** The culture agent's brief, after code has tidied and checked it. */
+export const CultureBrief = z.object({
+  experiences: z
+    .array(
+      z.object({
+        interest: z.enum(INTERESTS),
+        city: z.string().min(1).max(80),
+        title: z.string().min(1).max(120),
+        why: z.string().min(1).max(300),
+      }),
+    )
+    .min(3)
+    .max(10),
+  festivals: z
+    .array(
+      z.object({
+        name: z.string().min(1).max(100),
+        where: z.string().min(1).max(100),
+        when: z.string().min(1).max(100),
+        note: z.string().max(300),
+      }),
+    )
+    .max(3),
+  etiquette: z.array(z.string().min(1).max(200)).min(2).max(5),
+  foods: z.array(z.object({ dish: z.string().min(1).max(80), city: z.string().min(1).max(80) })).min(2).max(6),
+  /** Interests the traveller picked that no experience covers: filled in by code for the composer. */
+  missingInterests: z.array(z.enum(INTERESTS)),
+});
+
+export type CultureJudgement = z.infer<typeof CultureJudgement>;
+export type CultureBrief = z.infer<typeof CultureBrief>;
