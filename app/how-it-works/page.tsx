@@ -35,7 +35,7 @@ const FEATURES = [
   {
     icon: "🗺️",
     title: "Your trip plan",
-    text: "Fill in the form and click Plan my trip. It can take up to a minute. Add a start date to see each day's forecast. Change any answer and plan again: the form keeps what you typed.",
+    text: "Fill in the form and click Plan my trip. It usually takes under a minute, and can take up to two. Add a start date to see each day's forecast. Change any answer and plan again: the form keeps what you typed.",
   },
   {
     icon: "💬",

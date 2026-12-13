@@ -95,3 +95,6 @@ As a traveller, I want my plan to come from specialists who each think hard abou
   - a road trip (Jaipur → Agra)
   - a tight-budget trip (for example ₹15,000 for 4 days)
 - [x] Checked at phone width (about 390px)
+
+## After launch: more time
+- Your Vercel plan allows 300-second functions, so the plan route's `maxDuration` is now **120 s** (deadline 110 s), and the specialists share **30 s** again instead of 22 s. The loading text and How it works page now say a plan usually takes under a minute and can take up to two.

@@ -18,6 +18,7 @@ export const changelog: ChangelogEntry[] = [
       "Agents use tools: getWeather (Open-Meteo forecasts) and getTravelTime (OSRM road routes); code checks every route and does every sum",
       "\"How this plan was made\" under each plan shows what every agent decided",
       "A critic agent reviews every plan on 8 checks (3 settled by code); if it finds problems, the composer revises the plan once, and the Review section shows what changed",
+      "More time for each plan (up to two minutes), so the reviewer's fixes are applied more often instead of shown as notes",
       "Fewer failed plans: more room for each agent's answer, forgiving checks on nice-to-have details, and a safe log line naming the cause when an agent does fail",
       "Optional start date in the trip form; picking it sets the month to match",
       "\"How it works\" page, linked from the footer: the steps from form to plan, where the information comes from, and what happens to your details",

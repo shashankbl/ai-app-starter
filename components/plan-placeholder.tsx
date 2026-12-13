@@ -22,7 +22,7 @@ export function PlanPlaceholder({ loading = false }: { loading?: boolean }) {
     <div aria-busy="true">
       <p className="text-sm text-white/75">
         Four specialist planners are checking seasons, routes, budget and culture, then one writes your
-        plan, then a reviewer checks the plan. This can take up to a minute.
+        plan, then a reviewer checks the plan. This usually takes under a minute, and can take up to two.
       </p>
       <div aria-hidden="true" className="mt-4 space-y-4 motion-safe:animate-pulse">
         <div className="h-8 w-2/3 rounded-lg bg-white/15" />

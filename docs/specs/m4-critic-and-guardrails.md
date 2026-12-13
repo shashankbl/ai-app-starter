@@ -120,3 +120,6 @@
 - [x] `docs/critic-checklist.md` passes, including the new "Plan quality" section
 - [x] `npm run lint` and `npm run build` pass, with no key set and with no network
 - [x] Tried on the live link: a normal trip, a trip designed to fail review (for example 4 cities in 3 days with a senior), and 6 plans in a row to see the limit
+
+## After launch: more time
+- With your plan's 300-second limit confirmed, the plan route's `maxDuration` is **120 s**, as this spec suggested. The revision still needs 20 s left to start, so with the extra time it runs far more often instead of becoming notes.

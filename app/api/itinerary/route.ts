@@ -15,14 +15,16 @@ import { TripRequest } from "@/lib/trip-request";
 
 /**
  * The platform's hard limit for this route, in seconds. It must be a plain
- * number here. Keep DEADLINE_MS below in step with it.
+ * number here. Keep DEADLINE_MS below in step with it. (The Vercel plan
+ * allows up to 300 s; 120 s leaves room for the agents, the composer, the
+ * review and one revision without keeping travellers waiting too long.)
  */
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 /** Our own limit: 10 s under maxDuration, so we always answer first. */
-const DEADLINE_MS = (60 - 10) * 1000;
+const DEADLINE_MS = (120 - 10) * 1000;
 /** The four specialists run at the same time and share this limit. */
-const SPECIALISTS_MS = 22_000;
+const SPECIALISTS_MS = 30_000;
 /** The review needs at least this much time left to start, and gets at most the second. */
 const CRITIC_MIN_MS = 8_000;
 const CRITIC_MAX_MS = 12_000;
