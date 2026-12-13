@@ -1,6 +1,6 @@
 # Spec: Logistics agent (with getTravelTime)
 
-**Milestone:** M4 · **Status:** Approved · Spec 2 of 5 ([overview](m4-agents-overview.md)) · Uses `geocodeCity` from spec 1
+**Milestone:** M4 · **Status:** Done · Spec 2 of 5 ([overview](m4-agents-overview.md)) · Uses `geocodeCity` from spec 1
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -9,12 +9,12 @@ As a traveller, I want a route that's realistic to travel, with road times based
 
 ## 2. Done when
 <!-- These lines can be tried in the browser once spec 5 connects the agents. -->
-- [ ] In **How this plan was made**, the Logistics section shows the route day by day, for example *Day 2 · Agra · 🚗 Car from Jaipur · 239 km · at least 3 h (road route, no traffic)*. It also shows where each time came from: **road route**, **reference data** or **estimate**.
-- [ ] The route starts in the first city I named and has exactly as many days as I asked for.
-- [ ] My day cards follow that route exactly: the same city and the same travel line on each day.
-- [ ] A road day is never shorter than the measured no-traffic driving time. If the model guessed less, code raises it.
-- [ ] A train or flight leg says **estimate** until reference data exists, and never pretends to be measured.
-- [ ] No day has more than about 8 hours of travel, and with seniors, kids or mobility notes the pacing notes say how the route allows for them.
+- [x] In **How this plan was made**, the Logistics section shows the route day by day, for example *Day 2 · Agra · 🚗 Car from Jaipur · 239 km · at least 3 h (road route, no traffic)*. It also shows where each time came from: **road route**, **reference data** or **estimate**.
+- [x] The route starts in the first city I named and has exactly as many days as I asked for.
+- [x] My day cards follow that route exactly: the same city and the same travel line on each day.
+- [x] A road day is never shorter than the measured no-traffic driving time. If the model guessed less, code raises it.
+- [x] A train or flight leg says **estimate** until reference data exists, and never pretends to be measured.
+- [x] No day has more than about 8 hours of travel, and with seniors, kids or mobility notes the pacing notes say how the route allows for them.
 
 ## 3. Not now
 - Real train timetables, flight numbers or booking
@@ -87,6 +87,6 @@ As a traveller, I want a route that's realistic to travel, with road times based
   Run `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true (after spec 5)
-- [ ] `docs/critic-checklist.md` passes. Train and flight times are a known gap until the data file has rows.
+- [x] Every line in "Done when" is true (after spec 5)
+- [x] `docs/critic-checklist.md` passes. Train and flight times are a known gap until the data file has rows.
 - [x] `npm run lint` and `npm run build` pass, with no key set and with no network

@@ -1,6 +1,6 @@
 # Spec: Weather forecast on the day cards
 
-**Milestone:** M4 · **Status:** Approved (you asked for it to be built before the remaining agents) · Uses `getWeather` from [spec 1](m4-season-agent.md)
+**Milestone:** M4 · **Status:** Done · Uses `getWeather` from [spec 1](m4-season-agent.md)
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -8,14 +8,14 @@
 As a traveller whose trip is coming up soon, I want each day card to show that day's weather forecast for where I'll be, so that I can plan around rain or heat without looking it up myself.
 
 ## 2. Done when
-- [ ] When my trip has a start date within the next 16 days, each day card shows that day's forecast for its city, for example **☀️ 26 °C max · 0% chance of rain (forecast)**. The icon follows the chance of rain: ☀️ under 30%, 🌦️ from 30%, 🌧️ from 60%, and 🌡️ when there's no rain figure.
-- [ ] Above the cards, a line says where the forecasts come from (*"Forecasts from Open-Meteo. They change, so check again before you go."*), or why there aren't any:
+- [x] When my trip has a start date within the next 16 days, each day card shows that day's forecast for its city, for example **☀️ 26 °C max · 0% chance of rain (forecast)**. The icon follows the chance of rain: ☀️ under 30%, 🌦️ from 30%, 🌧️ from 60%, and 🌡️ when there's no rain figure.
+- [x] Above the cards, a line says where the forecasts come from (*"Forecasts from Open-Meteo. They change, so check again before you go."*), or why there aren't any:
   - **No start date:** *"Add a start date to see the forecast on each day (for trips within 16 days)."*
   - **Too far away:** *"Your trip starts in 40 days. Forecasts only reach 16 days ahead, so check back closer to the date."*
   - **Partly in range:** *"Forecasts cover the first 2 days; the rest are more than 16 days away."*
-- [ ] A card with no forecast (beyond 16 days, or a city the forecast service can't find) shows no weather line, rather than a guess.
-- [ ] If the weather service is down, the plan still arrives as usual, with a note that the forecast isn't available right now.
-- [ ] The How it works page stays true: the sources table and "Good to know" mention Open-Meteo, and the flowchart's "Today" note says the day cards already get forecasts.
+- [x] A card with no forecast (beyond 16 days, or a city the forecast service can't find) shows no weather line, rather than a guess.
+- [x] If the weather service is down, the plan still arrives as usual, with a note that the forecast isn't available right now.
+- [x] The How it works page stays true: the sources table and "Good to know" mention Open-Meteo, and the flowchart's "Today" note says the day cards already get forecasts.
 
 ## 3. Not now
 - Forecasts in the trip chat's answers
@@ -60,7 +60,7 @@ As a traveller whose trip is coming up soon, I want each day card to show that d
 - [x] Update the How it works page, the flowchart's "Today" note, the changelog and the composer spec. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass, with no key set and with no network
-- [ ] Tried on the live link with a start date about a week away, and with no start date
+- [x] Tried on the live link with a start date about a week away, and with no start date

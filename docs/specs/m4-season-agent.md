@@ -1,6 +1,6 @@
 # Spec: Season agent (with geocodeCity and getWeather)
 
-**Milestone:** M4 · **Status:** Approved · Spec 1 of 5 ([overview](m4-agents-overview.md))
+**Milestone:** M4 · **Status:** Done · Spec 1 of 5 ([overview](m4-agents-overview.md))
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -9,12 +9,12 @@ As a traveller, I want my plan to account for the weather when I travel (heat, m
 
 ## 2. Done when
 <!-- The form line can be tried after this spec. The others can be tried once spec 5 connects the agents. -->
-- [ ] The trip form has an optional **Start date**. It must fall in the month I picked and can't be in the past. If I leave it empty, everything works as today.
-- [ ] In **How this plan was made**, the Season section lists each place in my trip with a rating (**best**, **good** or **avoid**) and one line about the weather in my month, marked approximate.
-- [ ] When my trip starts within the next 16 days, each place shows a daily forecast, such as *"Sat 20 Dec · 25 °C · 0% rain"*, labelled *"Forecast from Open-Meteo"*. The numbers come straight from the forecast; the model never retypes them.
-- [ ] When my trip is further away or has no start date, it says *"No forecast yet: forecasts only reach 16 days ahead. These are typical conditions for {month}."*
-- [ ] For a known hard case, it warns me. For example, Delhi in January mentions fog delaying trains, and Rajasthan in May mentions extreme heat.
-- [ ] It gives a short packing list that suits the weather, and when a place is rated **avoid**, my plan's tips say so.
+- [x] The trip form has an optional **Start date**. It must fall in the month I picked and can't be in the past. If I leave it empty, everything works as today.
+- [x] In **How this plan was made**, the Season section lists each place in my trip with a rating (**best**, **good** or **avoid**) and one line about the weather in my month, marked approximate.
+- [x] When my trip starts within the next 16 days, each place shows a daily forecast, such as *"Sat 20 Dec · 25 °C · 0% rain"*, labelled *"Forecast from Open-Meteo"*. The numbers come straight from the forecast; the model never retypes them.
+- [x] When my trip is further away or has no start date, it says *"No forecast yet: forecasts only reach 16 days ahead. These are typical conditions for {month}."*
+- [x] For a known hard case, it warns me. For example, Delhi in January mentions fog delaying trains, and Rajasthan in May mentions extreme heat.
+- [x] It gives a short packing list that suits the weather, and when a place is rated **avoid**, my plan's tips say so.
 
 ## 3. Not now
 - Reading `data/india-seasons.json` (there's no data yet; see [future-steps.md](future-steps.md))
@@ -96,6 +96,6 @@ As a traveller, I want my plan to account for the weather when I travel (heat, m
   Run `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true (the form line now; the rest after spec 5)
-- [ ] `docs/critic-checklist.md` passes. The "data/*.json" item is still a known gap for trips more than 16 days away.
+- [x] Every line in "Done when" is true (the form line now; the rest after spec 5)
+- [x] `docs/critic-checklist.md` passes. The "data/*.json" item is still a known gap for trips more than 16 days away.
 - [x] `npm run lint` and `npm run build` pass, with no key set and with no network

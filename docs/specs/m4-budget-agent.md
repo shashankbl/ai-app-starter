@@ -1,6 +1,6 @@
 # Spec: Budget agent
 
-**Milestone:** M4 · **Status:** Approved · Spec 3 of 5 ([overview](m4-agents-overview.md))
+**Milestone:** M4 · **Status:** Done · Spec 3 of 5 ([overview](m4-agents-overview.md))
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -9,11 +9,11 @@ As a traveller, I want to know what my budget really buys each day, what kind of
 
 ## 2. Done when
 <!-- These lines can be tried in the browser once spec 5 connects the agents. -->
-- [ ] In **How this plan was made**, the Budget section shows my budget per day for the whole group (for example *₹37,500 a day*), split into **stay**, **food**, **local transport and travel**, and **activities**, and the four amounts add up to the daily figure.
-- [ ] It names the kind of stay this allows (**budget**, **mid-range** or **premium**) and gives a verdict: **comfortable**, **tight** or **not enough**, with one sentence explaining why.
-- [ ] When the verdict is **tight** or **not enough**, my plan's tips include 1–3 ideas for saving money.
-- [ ] My plan's daily costs stay close to the daily budget, and every amount is still labelled an estimate.
-- [ ] With **Show prices in** set to another currency, the Budget section's amounts are converted too.
+- [x] In **How this plan was made**, the Budget section shows my budget per day for the whole group (for example *₹37,500 a day*), split into **stay**, **food**, **local transport and travel**, and **activities**, and the four amounts add up to the daily figure.
+- [x] It names the kind of stay this allows (**budget**, **mid-range** or **premium**) and gives a verdict: **comfortable**, **tight** or **not enough**, with one sentence explaining why.
+- [x] When the verdict is **tight** or **not enough**, my plan's tips include 1–3 ideas for saving money.
+- [x] My plan's daily costs stay close to the daily budget, and every amount is still labelled an estimate.
+- [x] With **Show prices in** set to another currency, the Budget section's amounts are converted too.
 
 ## 3. Not now
 - Live hotel, train or flight prices
@@ -71,6 +71,6 @@ As a traveller, I want to know what my budget really buys each day, what kind of
   Run `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true (after spec 5)
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true (after spec 5)
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass, with no key set

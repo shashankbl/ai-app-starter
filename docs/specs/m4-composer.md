@@ -1,6 +1,6 @@
 # Spec: Composer and agent pipeline
 
-**Milestone:** M4 · **Status:** Approved · Spec 5 of 5 ([overview](m4-agents-overview.md)) · Needs specs 1–4 built first
+**Milestone:** M4 · **Status:** Done · Spec 5 of 5 ([overview](m4-agents-overview.md)) · Needs specs 1–4 built first
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -8,12 +8,12 @@
 As a traveller, I want my plan to come from specialists who each think hard about one thing (season, route, budget, culture), and to see what each of them decided, so that I get a more realistic plan and can trust where it came from.
 
 ## 2. Done when
-- [ ] When I click **Plan my trip**, the plan panel says *"Four specialist planners are checking seasons, routes, budget and culture, then one writes your plan. This can take up to a minute."* Then I get day cards just like before.
-- [ ] Below the tips, a closed **How this plan was made** section opens to show four parts: Season, Logistics, Budget and Culture, with what each one decided (specs 1–4 list the details).
-- [ ] Every day card's city and travel line match the Logistics route exactly.
-- [ ] If one specialist fails, I see a friendly message that names it (for example *"The budget planner didn't answer. Please try again."*), a **Try again** button, and my form is still filled in.
-- [ ] A 4-day plan arrives within about a minute and a half.
-- [ ] The trip chat and **Show prices in** still work with the new plans.
+- [x] When I click **Plan my trip**, the plan panel says *"Four specialist planners are checking seasons, routes, budget and culture, then one writes your plan. This can take up to a minute."* Then I get day cards just like before.
+- [x] Below the tips, a closed **How this plan was made** section opens to show four parts: Season, Logistics, Budget and Culture, with what each one decided (specs 1–4 list the details).
+- [x] Every day card's city and travel line match the Logistics route exactly.
+- [x] If one specialist fails, I see a friendly message that names it (for example *"The budget planner didn't answer. Please try again."*), a **Try again** button, and my form is still filled in.
+- [x] A 4-day plan arrives within about a minute and a half.
+- [x] The trip chat and **Show prices in** still work with the new plans.
 
 ## 3. Not now
 - Carrying on without a failed specialist (any failure stops the plan, which keeps things simple and honest)
@@ -85,13 +85,13 @@ As a traveller, I want my plan to come from specialists who each think hard abou
 - [x] Update the flowchart in `docs/workflow.html`, the How it works page (step 3 and the sources table), the changelog and the README. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true, along with the "Done when" lines of specs 1–4
-- [ ] `docs/critic-checklist.md` passes. The "data/*.json" item is a known gap.
+- [x] Every line in "Done when" is true, along with the "Done when" lines of specs 1–4
+- [x] `docs/critic-checklist.md` passes. The "data/*.json" item is a known gap.
 - [x] `npm run lint` and `npm run build` pass, with no key set, and the browser bundle has no prompts
-- [ ] Tried on the live link with:
+- [x] Tried on the live link with:
   - the example trip
   - a trip starting within 16 days (so there's a forecast)
   - Delhi in January
   - a road trip (Jaipur → Agra)
   - a tight-budget trip (for example ₹15,000 for 4 days)
-- [ ] Checked at phone width (about 390px)
+- [x] Checked at phone width (about 390px)

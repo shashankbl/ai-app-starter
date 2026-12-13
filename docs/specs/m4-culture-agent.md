@@ -1,6 +1,6 @@
 # Spec: Culture agent
 
-**Milestone:** M4 · **Status:** Approved · Spec 4 of 5 ([overview](m4-agents-overview.md))
+**Milestone:** M4 · **Status:** Done · Spec 4 of 5 ([overview](m4-agents-overview.md))
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -9,10 +9,10 @@ As a traveller, I want my days filled with experiences that match what I care ab
 
 ## 2. Done when
 <!-- These lines can be tried in the browser once spec 5 connects the agents. -->
-- [ ] In **How this plan was made**, the Culture section lists experiences, each tagged with one of my interests (for example *Food · Jaipur · A thali at a family-run restaurant*), and every interest I picked appears at least once.
-- [ ] It lists festivals or events that usually happen in my month and region, each saying *"dates vary each year; check before you go"*, or it says there are none worth planning around.
-- [ ] It gives 2–5 etiquette tips, such as covering shoulders and removing shoes at temples, and 2–6 local dishes with their city.
-- [ ] My plan's days use these experiences, and my tips include at least one etiquette note.
+- [x] In **How this plan was made**, the Culture section lists experiences, each tagged with one of my interests (for example *Food · Jaipur · A thali at a family-run restaurant*), and every interest I picked appears at least once.
+- [x] It lists festivals or events that usually happen in my month and region, each saying *"dates vary each year; check before you go"*, or it says there are none worth planning around.
+- [x] It gives 2–5 etiquette tips, such as covering shoulders and removing shoes at temples, and 2–6 local dishes with their city.
+- [x] My plan's days use these experiences, and my tips include at least one etiquette note.
 
 ## 3. Not now
 - Exact festival dates, tickets or opening hours
@@ -64,6 +64,6 @@ As a traveller, I want my days filled with experiences that match what I care ab
   Run `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true (after spec 5)
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true (after spec 5)
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass, with no key set
