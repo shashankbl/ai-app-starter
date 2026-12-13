@@ -77,9 +77,38 @@ export const TripRequest = z.object({
     .array(z.enum(INTERESTS))
     .min(1, "Pick at least one interest")
     .max(MAX_INTERESTS, `Pick up to ${MAX_INTERESTS} interests`),
-});
+  /**
+   * Optional first day of the trip, "YYYY-MM-DD". With it, the season agent
+   * can fetch a real forecast when the trip is within 16 days. Not checked
+   * against today here: the chat re-checks the trip later, when the date may
+   * have passed. The form checks that instead.
+   */
+  startDate: z.iso.date({ error: "Enter a date like 2026-12-20" }).optional(),
+}).refine(
+  (trip) =>
+    !trip.startDate ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(trip.startDate) || // a malformed date has its own error
+    MONTHS[Number(trip.startDate.slice(5, 7)) - 1] === trip.month,
+  { error: "The start date must be in the month you picked", path: ["startDate"] },
+);
 
 export type TripRequest = z.infer<typeof TripRequest>;
+
+/** Today's date in India, "YYYY-MM-DD", whatever the computer's time zone. */
+export function todayInIndia(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
+}
+
+/** "2026-12-20" → "Sun 20 Dec 2026". */
+export function formatTripDate(date: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}
 
 /** "2 adults, 1 senior, 1 kid" (groups with zero people are left out). */
 export function formatTravelers({ kids, adults, seniors }: TripRequest["travelers"]) {

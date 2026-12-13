@@ -17,6 +17,7 @@ import {
   MAX_INTERESTS,
   MONTHS,
   TripRequest,
+  todayInIndia,
 } from "@/lib/trip-request";
 
 type Interest = (typeof INTERESTS)[number];
@@ -34,6 +35,7 @@ type FormValues = {
   mobilityNotes: string;
   budgetDigits: string; // digits only, e.g. "150000"
   interests: Interest[];
+  startDate: string; // "YYYY-MM-DD" or "" (optional)
 };
 
 const EMPTY_FORM: FormValues = {
@@ -46,6 +48,7 @@ const EMPTY_FORM: FormValues = {
   mobilityNotes: "",
   budgetDigits: "",
   interests: [],
+  startDate: "",
 };
 
 const inputClass =
@@ -87,6 +90,13 @@ export function TripForm({
     setErrors((e) => ({ ...e, [field]: undefined }));
   }
 
+  /** Sets the start date, and the month to match it, so the two can't disagree. */
+  function pickStartDate(date: string) {
+    const month = MONTHS[Number(date.slice(5, 7)) - 1];
+    setValues((v) => ({ ...v, startDate: date, ...(month ? { month } : {}) }));
+    setErrors((e) => ({ ...e, startDate: undefined, ...(month ? { month: undefined } : {}) }));
+  }
+
   function toggleInterest(interest: Interest) {
     const has = values.interests.includes(interest);
     update(
@@ -112,18 +122,27 @@ export function TripForm({
       mobilityNotes: values.mobilityNotes || undefined,
       budgetINR: values.budgetDigits,
       interests: values.interests,
+      startDate: values.startDate || undefined,
     });
 
-    if (!result.success) {
-      const fieldErrors = z.flattenError(result.error).fieldErrors;
-      setErrors(
-        Object.fromEntries(
+    // The start date can't be in the past. Checked here, not in the shared
+    // schema, because "today" moves on (see lib/trip-request.ts).
+    const pastDate =
+      values.startDate && values.startDate < todayInIndia()
+        ? "The start date can't be in the past"
+        : undefined;
+
+    if (!result.success || pastDate) {
+      const fieldErrors = result.success ? {} : z.flattenError(result.error).fieldErrors;
+      setErrors({
+        ...Object.fromEntries(
           Object.entries(fieldErrors).map(([field, messages]) => [
             field,
             messages?.[0],
           ]),
         ),
-      );
+        ...(pastDate && !fieldErrors.startDate ? { startDate: pastDate } : {}),
+      });
       return;
     }
 
@@ -203,6 +222,23 @@ export function TripForm({
           />
         </Field>
       </div>
+
+      <Field id="startDate" label="Start date (optional)" error={errors.startDate}>
+        <input
+          id="startDate"
+          type="date"
+          value={values.startDate}
+          onChange={(e) => pickStartDate(e.target.value)}
+          aria-invalid={Boolean(errors.startDate)}
+          aria-describedby={errors.startDate ? "startDate-error" : "startDate-hint"}
+          className={`${inputClass} [color-scheme:dark]`}
+        />
+        {!errors.startDate && (
+          <p id="startDate-hint" className="mt-1 text-xs text-white/50">
+            Add it to get a real weather forecast when your trip is within 16 days.
+          </p>
+        )}
+      </Field>
 
       <fieldset aria-describedby={errors.travelers ? "travelers-error" : undefined}>
         <legend className="text-sm font-medium text-white/90">Travelers</legend>

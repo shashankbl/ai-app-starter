@@ -1,6 +1,6 @@
 import { formatINR } from "@/lib/format";
 import type { Itinerary } from "@/lib/itinerary";
-import type { TripRequest } from "@/lib/trip-request";
+import { formatTripDate, type TripRequest } from "@/lib/trip-request";
 
 /**
  * Prompts for the itinerary planner and the trip chat. Used only by
@@ -25,13 +25,14 @@ export const STRUCTURED_OUTPUT_RULES = `Rules for this request:
 - estCostINR is a rough estimate in INR for the whole group for that day, as a whole number. It is an estimate, not a quoted price.
 - If you're unsure of a travel time, keep the journey short and say in tips that times are approximate.`;
 
-/** The trip's details as lines of text, shared by the planner and the chat. */
-function describeTrip(request: TripRequest) {
-  const { destination, month, days, travelers, mobilityNotes, budgetINR, interests } =
+/** The trip's details as lines of text, shared by the planner, the chat and the agents. */
+export function describeTrip(request: TripRequest) {
+  const { destination, month, days, travelers, mobilityNotes, budgetINR, interests, startDate } =
     request;
 
   return `Region or cities: ${destination} (the first city named is the starting point)
 Month: ${month}
+Start date: ${startDate ? formatTripDate(startDate) : "not given"}
 Number of days: ${days}
 Travelers: Kids (under 16): ${travelers.kids}, Adults (16–65): ${travelers.adults}, Seniors (over 65): ${travelers.seniors}
 Mobility needs: ${mobilityNotes || "none mentioned"}
