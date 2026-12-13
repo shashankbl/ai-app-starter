@@ -11,6 +11,16 @@ export type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone or spec.
 export const changelog: ChangelogEntry[] = [
   {
+    milestone: "M3",
+    title: "Ask about your trip",
+    changes: [
+      "A chat beside your plan for follow-up questions, answered word by word as Gemini writes (streamed through /api/chat)",
+      "Answers know your trip: cities, days, travellers and budget",
+      "Suggested questions, a Stop button, and Try again when something goes wrong",
+      "Three columns on wide screens: form, plan and chat; the chat sits under the plan on smaller screens",
+    ],
+  },
+  {
     milestone: "M2",
     title: "AI trip plans",
     changes: [
