@@ -6,23 +6,24 @@ import type { TripRequest } from "@/lib/trip-request";
 
 /**
  * The whole plan: title, summary, estimated total vs budget, one card per
- * day, tips, and a way back to the form.
+ * day, tips, and (on phones) a way back up to the form.
  */
 export function ItineraryView({
   itinerary,
   request,
-  onPlanAnother,
+  onEditTrip,
 }: {
   itinerary: Itinerary;
   request: TripRequest;
-  onPlanAnother: () => void;
+  /** Scrolls back to the form. Phones only: on wide screens it's alongside. */
+  onEditTrip: () => void;
 }) {
   const total = totalCost(itinerary);
   const within = isWithinBudget(total, request.budgetINR);
 
   return (
     <section aria-labelledby="trip-title" className="break-words">
-      <TripSummary request={request} />
+      <TripSummary request={request} className="mt-0" />
 
       <h2 id="trip-title" tabIndex={-1} className="mt-6 text-3xl font-semibold tracking-tight focus:outline-none">
         {itinerary.tripTitle}
@@ -66,10 +67,10 @@ export function ItineraryView({
 
       <button
         type="button"
-        onClick={onPlanAnother}
-        className="mt-8 w-full rounded-full border border-white/30 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
+        onClick={onEditTrip}
+        className="mt-8 w-full rounded-full border border-white/30 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 lg:hidden"
       >
-        Plan another trip
+        ↑ Edit trip
       </button>
     </section>
   );

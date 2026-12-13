@@ -18,7 +18,8 @@ const changelog: ChangelogEntry[] = [
       "Replies must match the Itinerary schema and the number of days asked for",
       "Each day shown as a card: morning, afternoon, evening, travel and an estimated cost",
       "Estimated total compared to your budget, clearly marked as an estimate",
-      "Friendly errors with Try again, and \"Plan another trip\" keeps your answers",
+      "Friendly errors with Try again; your answers are always kept",
+      "Split screen: trip form on the left, plan on the right (stacked on phones)",
     ],
   },
   {
@@ -47,7 +48,7 @@ const changelog: ChangelogEntry[] = [
 
 export default function Home() {
   return (
-    <main className="bg-palace-night relative flex flex-1 items-center justify-center overflow-hidden px-6 py-24 text-white">
+    <main className="bg-palace-night relative flex-1 overflow-clip px-4 py-8 text-white sm:px-6 lg:py-10">
       {/* Decorative rangoli art, behind everything */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Rangoli className="absolute bottom-0 left-1/2 w-[150vmin] max-w-none -translate-x-1/2 translate-y-1/2 opacity-20 sm:w-[100vmin]" />
@@ -55,27 +56,36 @@ export default function Home() {
         <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
       </div>
 
-      <div className="relative w-full max-w-xl text-center">
-        <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
-          AI Developers Workshop
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-          India Trip Planner
-        </h1>
-        <p className="mt-4 text-lg text-white/75">
-          A multi-agent assistant that plans realistic trips across India.
-        </p>
+      <div className="relative mx-auto w-full max-w-6xl">
+        <header className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-widest text-amber-300">
+              AI Developers Workshop
+            </p>
+            <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+              India Trip Planner
+            </h1>
+          </div>
+          <p className="text-sm text-white/70 sm:max-w-xs sm:text-right">
+            A multi-agent assistant that plans realistic trips across India.
+          </p>
+        </header>
+
         <TripPlanner />
 
-        <JokeButton />
-
-        <section aria-labelledby="changelog" className="mt-16 text-left">
+        <section aria-labelledby="about" className="mx-auto mt-24 max-w-xl">
           <h2
-            id="changelog"
-            className="text-sm font-medium uppercase tracking-widest text-white/60"
+            id="about"
+            className="text-center text-sm font-medium uppercase tracking-widest text-white/60"
           >
-            Changelog
+            About this app
           </h2>
+
+          <JokeButton />
+
+          <h3 className="mt-12 text-sm font-medium uppercase tracking-widest text-white/60">
+            Changelog
+          </h3>
           <ol className="mt-4 space-y-4">
             {changelog.map((entry) => (
               <li
