@@ -212,6 +212,11 @@ export default function HowItWorksPage() {
             <li>Every cost and travel time is an estimate. Check prices, timetables, opening hours and visa rules before you book.</li>
             <li>AI can be wrong, and sounds sure of itself even when it is. Treat the plan as a well-informed first draft.</li>
             <li>
+              To keep the free services available for everyone, each visitor can plan 5 trips, ask 20 chat
+              questions and get 10 city facts every 10 minutes. If a plan takes too long, you&apos;ll get a
+              message to try again rather than waiting forever.
+            </li>
+            <li>
               Nothing is saved. There are no accounts and no database: refreshing the page starts over, and a
               new plan clears the chat.
             </li>

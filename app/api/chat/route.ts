@@ -6,6 +6,7 @@ import {
   type ToolSet,
 } from "ai";
 import { ChatRequest } from "@/lib/chat";
+import { rateLimited } from "@/lib/rate-limit";
 import {
   MISSING_KEY_MESSAGE,
   describeGeminiError,
@@ -33,7 +34,7 @@ const NO_ANSWER_MESSAGE =
  * writes it. Server-only: the API key is read here and never sent to the
  * browser.
  *
- * Replies: 200 text/plain stream · 400 { error } · 502/503 { error }
+ * Replies: 200 text/plain stream · 400 { error } · 429/502/503 { error }
  */
 export async function POST(request: Request) {
   // 1. Never trust the browser: check everything it sent.
@@ -61,6 +62,9 @@ export async function POST(request: Request) {
     return Response.json({ error: MISSING_KEY_MESSAGE }, { status: 503 });
   }
 
+  const limited = rateLimited(request, "chat");
+  if (limited) return limited;
+
   // 3. Ask Gemini. If the traveller presses Stop, request.signal aborts and
   //    Gemini stops writing too.
   const { trip, itinerary, messages } = parsed.data;
@@ -69,7 +73,8 @@ export async function POST(request: Request) {
     system: `${TRAVEL_PLANNER_SYSTEM_PROMPT}\n\n${CHAT_RULES}\n\n${buildChatContext(trip, itinerary)}`,
     messages,
     maxOutputTokens: 800,
-    abortSignal: request.signal,
+    // Stop if the traveller presses Stop, or before the platform's limit.
+    abortSignal: AbortSignal.any([request.signal, AbortSignal.timeout(50_000)]),
     // We handle errors below. Without this, the SDK prints the raw error to
     // the server log, and raw errors can echo request details.
     onError: () => {},

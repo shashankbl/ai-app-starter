@@ -17,6 +17,8 @@ export const changelog: ChangelogEntry[] = [
       "Optional start date in the trip form; picking it sets the month to match",
       "\"How it works\" page, linked from the footer: the steps from form to plan, where the information comes from, and what happens to your details",
       "Weather forecast on each day card when your trip starts within 16 days (Open-Meteo, fetched by code, never retyped by the model)",
+      "Fair-use limits: 5 plans, 20 chat questions and 10 city facts per visitor every 10 minutes, with a friendly message when you reach them",
+      "Time limits on every request: a slow answer now gets \"Gemini took too long to answer\" instead of hanging",
       "\"How the planner thinks\" flowchart on the How it works page: the specialist agents, their tools and the composer, each marked Live or Coming in M4",
     ],
   },

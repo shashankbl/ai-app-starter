@@ -9,6 +9,8 @@ export const MISSING_KEY_MESSAGE =
 export const WRONG_SHAPE_MESSAGE =
   "The planner's reply didn't come back in the expected shape. Please try again.";
 
+export const TIMEOUT_MESSAGE = "Gemini took too long to answer. Please try again.";
+
 /** True when the Gemini API key is configured on the server. */
 export function hasGeminiKey() {
   return Boolean(process.env.GOOGLE_GENERATIVE_AI_API_KEY);
@@ -20,6 +22,10 @@ export function hasGeminiKey() {
  * request details.
  */
 export function describeGeminiError(error: unknown) {
+  // Our own time limits (AbortSignal.timeout) end a call with one of these.
+  const name = typeof error === "object" && error !== null && "name" in error ? String(error.name) : "";
+  if (name === "TimeoutError" || name === "AbortError") return TIMEOUT_MESSAGE;
+
   const status =
     typeof error === "object" && error !== null && "statusCode" in error
       ? Number((error as { statusCode?: number }).statusCode)

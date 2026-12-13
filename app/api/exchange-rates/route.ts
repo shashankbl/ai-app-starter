@@ -1,6 +1,9 @@
 import { connection } from "next/server";
 import { getExchangeRates } from "@/lib/exchange-rates";
 
+/** The platform's hard limit for this route, in seconds (Frankfurter gets 5 of them). */
+export const maxDuration = 15;
+
 /**
  * GET /api/exchange-rates
  *

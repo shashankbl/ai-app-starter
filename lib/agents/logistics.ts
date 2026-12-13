@@ -33,7 +33,6 @@ export async function logisticsAgent(request: TripRequest, signal?: AbortSignal)
     system: LOGISTICS_SYSTEM,
     prompt: `Plan the route for this trip.\n\n${describeTrip(request)}`,
     tools: { getTravelTime: travelTimeTool(() => {}) },
-    maxSteps: 5, // a round of getTravelTime calls, a possible second round, the answer, and spares
     maxOutputTokens: 1500,
     signal,
   });

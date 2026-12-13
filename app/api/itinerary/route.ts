@@ -13,6 +13,8 @@ import {
   hasGeminiKey,
 } from "@/lib/gemini-errors";
 import { forecastsForPlan } from "@/lib/day-forecasts";
+import { rateLimited } from "@/lib/rate-limit";
+import { startDeadline, withinTime } from "@/lib/deadline";
 import { Itinerary, hasExpectedDays } from "@/lib/itinerary";
 import { GEMINI_MODEL } from "@/lib/model";
 import {
@@ -22,8 +24,16 @@ import {
 } from "@/lib/prompts";
 import { TripRequest } from "@/lib/trip-request";
 
-/** Give Gemini time to write a multi-day plan before the platform cuts it off. */
+/**
+ * The platform's hard limit for this route, in seconds. It must be a plain
+ * number here. Keep DEADLINE_MS below in step with it.
+ */
 export const maxDuration = 60;
+
+/** Our own limit: 10 s under maxDuration, so we always answer first. */
+const DEADLINE_MS = (60 - 10) * 1000;
+/** The forecasts are optional: they're skipped if less than this is left. */
+const FORECAST_MIN_MS = 8_000;
 
 /**
  * POST /api/itinerary
@@ -35,7 +45,7 @@ export const maxDuration = 60;
  * Then code (not the model) adds the weather forecast for each day, when
  * the trip starts within 16 days.
  *
- * Replies: 200 { itinerary, forecasts } · 400 { error, fieldErrors } · 502/503 { error }
+ * Replies: 200 { itinerary, forecasts } · 400 { error, fieldErrors } · 429/502/503 { error }
  */
 export async function POST(request: Request) {
   // 1. Never trust the browser: check the request with the same schema as the form.
@@ -69,7 +79,13 @@ export async function POST(request: Request) {
     return Response.json({ error: MISSING_KEY_MESSAGE }, { status: 503 });
   }
 
-  // 3. Ask Gemini for a plan in the Itinerary shape, then check it.
+  // Each plan is several Gemini calls: a few per visitor per 10 minutes.
+  const limited = rateLimited(request, "plan");
+  if (limited) return limited;
+
+  // 3. Ask Gemini for a plan in the Itinerary shape, then check it. The
+  //    plan may use the whole time budget: it matters more than the forecasts.
+  const deadline = startDeadline(DEADLINE_MS);
   try {
     const result = await generateText({
       model: google(GEMINI_MODEL),
@@ -81,6 +97,7 @@ export async function POST(request: Request) {
         schema: Itinerary,
       }),
       maxOutputTokens: 8000,
+      abortSignal: deadline.signal(),
     });
 
     const itinerary = result.output;
@@ -90,7 +107,14 @@ export async function POST(request: Request) {
 
     // 4. The forecast for each day card. Never fails the plan: at worst each
     //    card just has no weather line.
-    const forecasts = await forecastsForPlan(parsed.data, itinerary);
+    const skipped = () => ({
+      days: itinerary.days.map(() => null),
+      note: "The forecast was skipped because the plan took a while. Plan again for the weather.",
+    });
+    const forecasts =
+      deadline.left() >= FORECAST_MIN_MS
+        ? await withinTime(forecastsForPlan(parsed.data, itinerary), deadline.left(), skipped)
+        : skipped();
 
     return Response.json({ itinerary, forecasts });
   } catch (error) {

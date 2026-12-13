@@ -1,6 +1,6 @@
 # Spec: Critic agent and guardrails
 
-**Milestone:** M4 · **Status:** Draft · Spec 6 ([overview](m4-agents-overview.md)) · Part A needs specs 4 and 5 built first; Part B can be built any time
+**Milestone:** M4 · **Status:** Part B approved (Part A still draft) · Spec 6 ([overview](m4-agents-overview.md)) · Part A needs specs 4 and 5 built first; Part B can be built any time
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -97,10 +97,10 @@
 ## 5. Tasks
 
 **Part B: guardrails** (can be built before specs 4–5)
-- [ ] Confirm the Vercel function time limit for your plan, and set each route's `maxDuration`. Run `npm run build`.
-- [ ] Add `lib/rate-limit.ts` and use it in all four Gemini routes. Test: the 6th plan in 10 minutes gets a 429 with `Retry-After`, the form message reads well, and other visitors aren't affected. Run `npm run build`.
-- [ ] Add the tool-call cap and fixed step caps to `runAgent` and the tool wrappers. Test with a test model that keeps asking for tools. Run `npm run build`.
-- [ ] Commit and push.
+- [x] Confirm the Vercel function time limit for your plan, and set each route's `maxDuration`. Run `npm run build`. *(Set: chat 60, city-fact 30, health 15, exchange-rates 15. The itinerary route stays at 60 for now: today's single-call plan doesn't need more, and a value above your plan's limit would fail the deployment. Its deadline logic is in place, so spec 5 raises it to 120 once you've confirmed your plan allows it.)*
+- [x] Add `lib/rate-limit.ts` and use it in all four Gemini routes. Test: the 6th plan in 10 minutes gets a 429 with `Retry-After`, the form message reads well, and other visitors aren't affected. Run `npm run build`.
+- [x] Add the tool-call cap and fixed step caps to `runAgent` and the tool wrappers. Test with a test model that keeps asking for tools. Run `npm run build`.
+- [x] Commit and push.
 
 **Part A: critic** (after spec 5)
 - [ ] Add `lib/agents/plan-checks.ts`, the "🧭 Plan quality" section in `docs/critic-checklist.md`, and the `CriticReview` schema. Run `npm run build`.

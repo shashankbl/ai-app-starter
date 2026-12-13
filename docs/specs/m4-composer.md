@@ -68,7 +68,7 @@ As a traveller, I want my plan to come from specialists who each think hard abou
 - **Data shapes:** the `Itinerary` is unchanged, so the cards, chat and currency conversion need no changes. The new `AgentBriefs` combines the four brief schemas from specs 1–4.
 
 ## 5. Tasks
-- [ ] Check the Vercel function time limit for your plan (you'll confirm it in the Vercel dashboard), and set `maxDuration` to fit.
+- [ ] Check the Vercel function time limit for your plan (you'll confirm it in the Vercel dashboard), and raise the itinerary route's `maxDuration` and `DEADLINE_MS` to fit (spec 6 suggests 120 s).
 - [ ] Add `lib/agents/compose.ts`. Test it with the AI SDK's test model:
   - The briefs reach the prompt.
   - A composed day with the wrong city is corrected from the route.

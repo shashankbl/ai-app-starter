@@ -1,5 +1,5 @@
 import { google } from "@ai-sdk/google";
-import { generateText, isStepCount, Output, type ToolSet } from "ai";
+import { generateText, isStepCount, Output, type Tool, type ToolSet } from "ai";
 import type { z } from "zod";
 import { GEMINI_MODEL } from "@/lib/model";
 
@@ -7,6 +7,52 @@ import { GEMINI_MODEL } from "@/lib/model";
  * runAgent: how every planning agent calls Gemini. Server-only: import this
  * from lib/agents only.
  */
+
+/**
+ * Each agent's step limit: a step is one model call (a round of tool calls,
+ * or the final answer). Kept in one place so the limits are easy to review.
+ */
+export const AGENT_STEP_LIMITS = {
+  season: 4, // getWeather, a possible retry, the answer, one spare
+  logistics: 5, // a round of getTravelTime, a possible second round, the answer, spares
+  budget: 1,
+  culture: 1,
+  composer: 1,
+  critic: 1,
+} as const;
+
+/** No agent may make more tool calls than this in one plan, however it asks. */
+export const MAX_TOOL_CALLS_PER_AGENT = 8;
+
+/** What a tool says once the agent has used up its tool calls. */
+export const TOOL_LIMIT_REACHED = {
+  limitReached: true,
+  message: "Tool-call limit reached for this plan. Finish with what you have, and say anything you couldn't check is approximate.",
+};
+
+/**
+ * Wraps every tool so that, together, they run at most `max` times. Counted
+ * here rather than with steps, because one step can ask for many tool calls
+ * at once. Calls past the limit don't reach the outside service.
+ */
+export function capToolCalls(tools: ToolSet, max = MAX_TOOL_CALLS_PER_AGENT): ToolSet {
+  let used = 0;
+  return Object.fromEntries(
+    Object.entries(tools).map(([name, t]) => {
+      const execute = t.execute;
+      if (!execute) return [name, t];
+      const capped: Tool = {
+        ...t,
+        execute: async (input, options) => {
+          if (used >= max) return TOOL_LIMIT_REACHED;
+          used += 1;
+          return execute(input, options);
+        },
+      };
+      return [name, capped];
+    }),
+  );
+}
 
 /** Thrown when an agent fails, naming the agent so the app can say which one. */
 export class AgentError extends Error {
@@ -28,7 +74,8 @@ export class AgentError extends Error {
 /**
  * Asks Gemini for one structured answer that must match `schema`, optionally
  * letting it call `tools` first. Each tool round is one step, and the final
- * answer is one more step, so `maxSteps` must allow for both.
+ * answer is one more step; the agent's limit comes from AGENT_STEP_LIMITS,
+ * and its tools can run at most MAX_TOOL_CALLS_PER_AGENT times in total.
  *
  * Never logs: any failure (timeout, wrong shape, Gemini error, abort)
  * becomes an AgentError carrying the agent's name.
@@ -39,17 +86,15 @@ export async function runAgent<T>({
   system,
   prompt,
   tools,
-  maxSteps = 1,
   maxOutputTokens,
   timeoutMs = 30_000,
   signal,
 }: {
-  name: string;
+  name: keyof typeof AGENT_STEP_LIMITS;
   schema: z.ZodType<T>;
   system: string;
   prompt: string;
   tools?: ToolSet;
-  maxSteps?: number;
   maxOutputTokens: number;
   timeoutMs?: number;
   /** Shared by agents running together, so one failure can stop the rest. */
@@ -61,8 +106,8 @@ export async function runAgent<T>({
       model: google(GEMINI_MODEL),
       system,
       prompt,
-      tools,
-      stopWhen: isStepCount(maxSteps),
+      tools: tools && capToolCalls(tools),
+      stopWhen: isStepCount(AGENT_STEP_LIMITS[name]),
       output: Output.object({ name, schema }),
       maxOutputTokens,
       abortSignal: signal ? AbortSignal.any([signal, timeout]) : timeout,
