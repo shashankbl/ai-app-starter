@@ -1,0 +1,49 @@
+/**
+ * Release notes shown on /changelog.
+ */
+
+export type ChangelogEntry = {
+  milestone: string;
+  title: string;
+  changes: string[];
+};
+
+// Newest first. Add an entry here each time you finish a milestone or spec.
+export const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M2",
+    title: "AI trip plans",
+    changes: [
+      "\"Plan my trip\" asks Gemini for a day-by-day plan through /api/itinerary (key stays on the server)",
+      "Replies must match the Itinerary schema and the number of days asked for",
+      "Each day shown as a card: morning, afternoon, evening, travel and an estimated cost",
+      "Estimated total compared to your budget, clearly marked as an estimate",
+      "Friendly errors with Try again; your answers are always kept",
+      "Split screen: trip form on the left, plan on the right (stacked on phones)",
+      "\"Tell me about an Indian city\": a short AI fact about a random city, which also checks the Gemini connection",
+      "Changelog moved to its own page, linked from the footer",
+    ],
+  },
+  {
+    milestone: "M1",
+    title: "Trip form",
+    changes: [
+      "Trip form: region or cities, month, 1–4 days, travellers, budget and interests",
+      "Travellers grouped as kids (under 16), adults (16–65) and seniors (over 65)",
+      "Budget shown with Indian digit grouping, e.g. ₹1,50,000",
+      "Each field checked with a Zod schema, with what to fix shown next to it",
+    ],
+  },
+  {
+    milestone: "M0",
+    title: "Placeholder app live",
+    changes: [
+      "Next.js, TypeScript and Tailwind starter, deployed on Vercel",
+      "Gemini API key kept on the server, checked by /api/health",
+      "Model ID set in one place: lib/model.ts",
+      "Shared project rules for AI coding assistants",
+      "Night-sky landing page with rangoli-inspired art",
+      "\"Tell me a joke\" button to check the Gemini connection",
+    ],
+  },
+];

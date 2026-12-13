@@ -33,7 +33,7 @@ flowchart LR
    Approved. Build the tasks one at a time and tick each one off in the spec.
    ```
 
-5. **Check and ship.** Tick every box in **Check**, set **Status** to `Done`, add a line to the changelog in `app/page.tsx`, and push.
+5. **Check and ship.** Tick every box in **Check**, set **Status** to `Done`, add a line to the changelog in `lib/changelog.ts`, and push.
 
 ## Example: the top half
 

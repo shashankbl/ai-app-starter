@@ -105,7 +105,8 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: planner, city-fact button, changelog
+│   ├── page.tsx              # The home page: planner, city-fact button, footer
+│   ├── changelog/page.tsx    # /changelog: what's new, linked from the footer
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
@@ -116,7 +117,8 @@ ai-app-starter/
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
-│   └── gemini-errors.ts      # Friendly messages for key and model problems
+│   ├── gemini-errors.ts      # Friendly messages for key and model problems
+│   └── changelog.ts          # The changelog entries shown on /changelog
 ├── data/                     # Reference data: travel times and seasons (from M1)
 ├── docs/
 │   ├── spec-template.md      # One-page spec: copy it for every new feature
@@ -194,7 +196,7 @@ flowchart LR
 2. Ask your assistant: *"Read docs/specs/&lt;name&gt;.md. Fill in Plan and Tasks only, then stop and wait for my approval."*
 3. Review, approve, and let it build one task at a time.
 4. Check it against the spec and `docs/critic-checklist.md`.
-5. Add an entry to the `changelog` list at the top of `app/page.tsx`, then push. It's live.
+5. Add an entry to the `changelog` list in `lib/changelog.ts`, then push. It's live.
 
 Step-by-step guide with an example: [`docs/specs/README.md`](docs/specs/README.md).
 
