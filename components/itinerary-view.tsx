@@ -1,5 +1,6 @@
 import { DayCard } from "@/components/day-card";
 import { TripSummary } from "@/components/trip-summary";
+import { convertedText, describeRate, formatRateDate, type ShowIn } from "@/lib/currency";
 import { formatINR } from "@/lib/format";
 import { isWithinBudget, totalCost, type Itinerary } from "@/lib/itinerary";
 import type { TripRequest } from "@/lib/trip-request";
@@ -12,14 +13,20 @@ export function ItineraryView({
   itinerary,
   request,
   onEditTrip,
+  showIn = null,
 }: {
   itinerary: Itinerary;
   request: TripRequest;
+  /** Also show prices in this currency; null for rupees only. */
+  showIn?: ShowIn;
   /** Scrolls back to the form. Phones only: on wide screens it's alongside. */
   onEditTrip: () => void;
 }) {
   const total = totalCost(itinerary);
   const within = isWithinBudget(total, request.budgetINR);
+  /** " (≈ $130)" after a rupee amount, or nothing for rupees only. */
+  const inOwnCurrency = (amountINR: number) =>
+    showIn ? ` (${convertedText(amountINR, showIn)})` : "";
 
   return (
     <section aria-labelledby="trip-title" className="break-words">
@@ -38,18 +45,27 @@ export function ItineraryView({
         }`}
       >
         <p className="font-medium text-white">
-          Estimated total ≈ {formatINR(total)}:{" "}
+          Estimated total ≈ {formatINR(total)}
+          {inOwnCurrency(total)}:{" "}
           <span className={within ? "text-emerald-200" : "text-amber-200"}>
-            {within ? "within" : "over"} your {formatINR(request.budgetINR)} budget
+            {within ? "within" : "over"} your {formatINR(request.budgetINR)}
+            {inOwnCurrency(request.budgetINR)} budget
           </span>
         </p>
         <p className="mt-1 text-white/60">Estimates only. Actual prices vary.</p>
+        {showIn && (
+          <p className="mt-1 text-white/60">
+            {describeRate(showIn.currency, showIn.rates)} at the European Central Bank reference
+            rate of {formatRateDate(showIn.rates.date)}. Rates update once per working day;
+            converted prices are estimates.
+          </p>
+        )}
       </div>
 
       <ol className="mt-6 space-y-4">
         {itinerary.days.map((day) => (
           <li key={day.day}>
-            <DayCard day={day} />
+            <DayCard day={day} showIn={showIn} />
           </li>
         ))}
       </ol>

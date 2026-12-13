@@ -112,7 +112,8 @@ ai-app-starter/
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
 │       ├── city-fact/route.ts # POST /api/city-fact: asks Gemini for a city fact (server only)
-│       └── chat/route.ts     # POST /api/chat: streams answers about your trip (server only)
+│       ├── chat/route.ts     # POST /api/chat: streams answers about your trip (server only)
+│       └── exchange-rates/route.ts # GET /api/exchange-rates: today's ECB rates (no key needed)
 ├── components/
 │   ├── city-fact-button.tsx  # "Tell me about an Indian city" button (runs in the browser)
 │   ├── trip-chat.tsx         # "Ask about your trip" chat: reads the streamed answer (browser)
@@ -121,6 +122,8 @@ ai-app-starter/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   ├── gemini-errors.ts      # Friendly messages for key and model problems
 │   ├── chat.ts               # The chat's Zod schemas and limits
+│   ├── currency.ts           # convertCurrency: rupees → USD, EUR… (shared, no network)
+│   ├── exchange-rates.ts     # Fetches and caches the rates from Frankfurter (server only)
 │   └── changelog.ts          # The changelog entries shown on /changelog
 ├── data/                     # Reference data: travel times and seasons (from M1)
 ├── docs/

@@ -5,6 +5,7 @@ import { ItineraryView } from "@/components/itinerary-view";
 import { PlanPlaceholder } from "@/components/plan-placeholder";
 import { TripChat } from "@/components/trip-chat";
 import { TripForm } from "@/components/trip-form";
+import { ExchangeRates, type DisplayCurrency, type ShowIn } from "@/lib/currency";
 import { Itinerary } from "@/lib/itinerary";
 import type { TripRequest } from "@/lib/trip-request";
 
@@ -13,6 +14,14 @@ type PlannerState =
   | { status: "loading"; request: TripRequest }
   | { status: "done"; request: TripRequest; itinerary: Itinerary }
   | { status: "error"; request: TripRequest; message: string };
+
+type RatesState =
+  | { status: "idle" | "loading" }
+  | { status: "ready"; rates: ExchangeRates }
+  | { status: "error"; message: string };
+
+const RATES_FAILED_MESSAGE =
+  "Couldn't get today's exchange rates, so prices are shown in rupees only.";
 
 /**
  * The planner: the trip form, the plan panel and the trip chat side by side
@@ -24,6 +33,44 @@ export function TripPlanner() {
   const [state, setState] = useState<PlannerState>({ status: "idle" });
   // Changes with every new plan, so the chat starts fresh for it.
   const [planNumber, setPlanNumber] = useState(0);
+  // "Show prices in": a display setting, so changing it never re-plans.
+  const [currency, setCurrency] = useState<DisplayCurrency>("INR");
+  const [rates, setRates] = useState<RatesState>({ status: "idle" });
+
+  const showIn: ShowIn =
+    currency !== "INR" && rates.status === "ready" ? { currency, rates: rates.rates } : null;
+  const ratesNote =
+    currency === "INR"
+      ? undefined
+      : rates.status === "loading"
+        ? { text: "Getting today's exchange rates…", problem: false }
+        : rates.status === "error"
+          ? { text: rates.message, problem: true }
+          : undefined;
+
+  /**
+   * Switches the currency. The rates for all currencies arrive in one go the
+   * first time, from our own /api/exchange-rates route, and are kept for the
+   * visit. If that failed, choosing again tries again.
+   */
+  async function chooseCurrency(next: DisplayCurrency) {
+    setCurrency(next);
+    if (next === "INR" || rates.status === "ready" || rates.status === "loading") return;
+
+    setRates({ status: "loading" });
+    try {
+      const res = await fetch("/api/exchange-rates");
+      const data = await res.json();
+      const parsed = ExchangeRates.safeParse(data);
+      setRates(
+        res.ok && parsed.success
+          ? { status: "ready", rates: parsed.data }
+          : { status: "error", message: data.error ?? RATES_FAILED_MESSAGE },
+      );
+    } catch {
+      setRates({ status: "error", message: RATES_FAILED_MESSAGE });
+    }
+  }
   const formRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
 
@@ -82,7 +129,14 @@ export function TripPlanner() {
         <h2 className="mb-3 text-sm font-medium uppercase tracking-widest text-white/60">
           Your trip
         </h2>
-        <TripForm onSubmit={plan} loading={state.status === "loading"} />
+        <TripForm
+          onSubmit={plan}
+          loading={state.status === "loading"}
+          currency={currency}
+          onCurrencyChange={chooseCurrency}
+          showIn={showIn}
+          ratesNote={ratesNote}
+        />
       </div>
 
       {/* Right: the plan panel. */}
@@ -114,6 +168,7 @@ export function TripPlanner() {
             itinerary={state.itinerary}
             request={state.request}
             onEditTrip={editTrip}
+            showIn={showIn}
           />
         )}
       </section>

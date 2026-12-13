@@ -2,6 +2,14 @@
 
 import { useState, type ReactNode } from "react";
 import { z } from "zod";
+import {
+  DISPLAY_CURRENCIES,
+  convertedText,
+  formatRateDate,
+  describeRate,
+  type DisplayCurrency,
+  type ShowIn,
+} from "@/lib/currency";
 import { groupDigitsINR } from "@/lib/format";
 import {
   INTERESTS,
@@ -46,14 +54,25 @@ const inputClass =
 /**
  * The trip form. Checks every field with the shared TripRequest schema and
  * shows what to fix next to each field. Only a request that passes is handed
- * to `onSubmit`.
+ * to `onSubmit`. The "Show prices in" choice isn't part of the request: it's
+ * a display setting held by the planner, so changing it never re-plans.
  */
 export function TripForm({
   onSubmit,
   loading = false,
+  currency,
+  onCurrencyChange,
+  showIn,
+  ratesNote,
 }: {
   onSubmit: (request: TripRequest) => void;
   loading?: boolean;
+  currency: DisplayCurrency;
+  onCurrencyChange: (currency: DisplayCurrency) => void;
+  /** The chosen currency and its rates, once they've arrived. */
+  showIn: ShowIn;
+  /** "Getting today's exchange rates…" or why they couldn't be fetched. */
+  ratesNote?: { text: string; problem: boolean };
 }) {
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -113,6 +132,14 @@ export function TripForm({
   }
 
   const interestsFull = values.interests.length >= MAX_INTERESTS;
+
+  // Under the budget: its value in the chosen currency, or the rate itself
+  // while no budget is typed yet.
+  const budgetINR = Number(values.budgetDigits);
+  const converted =
+    showIn &&
+    `${budgetINR > 0 ? convertedText(budgetINR, showIn) : describeRate(showIn.currency, showIn.rates)}` +
+      ` · ECB rate of ${formatRateDate(showIn.rates.date)} · estimate`;
 
   return (
     <form
@@ -216,11 +243,43 @@ export function TripForm({
               update("budgetDigits", e.target.value.replace(/\D/g, "").slice(0, 9), "budgetINR")
             }
             aria-invalid={Boolean(errors.budgetINR)}
-            aria-describedby={errors.budgetINR ? "budgetINR-error" : undefined}
+            aria-describedby={
+              errors.budgetINR ? "budgetINR-error" : converted ? "budget-converted" : undefined
+            }
             className={`${inputClass} pl-7`}
           />
         </div>
       </Field>
+
+      <div className="-mt-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-white/70">
+          <label htmlFor="currency">Show prices in</label>
+          <select
+            id="currency"
+            value={currency}
+            onChange={(e) => onCurrencyChange(e.target.value as DisplayCurrency)}
+            className="rounded-md border border-white/20 bg-white/10 px-2 py-1 text-xs text-white focus-visible:border-amber-300 focus-visible:outline-none"
+          >
+            {DISPLAY_CURRENCIES.map((c) => (
+              <option key={c.code} value={c.code} className="bg-slate-900">
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        {converted && (
+          <p id="budget-converted" className="mt-1.5 text-xs text-white/60">
+            {converted}
+          </p>
+        )}
+        {/* Always present, so screen readers announce the note when it appears. */}
+        <p
+          aria-live="polite"
+          className={`text-xs empty:hidden ${ratesNote?.problem ? "text-amber-200" : "text-white/60"} ${ratesNote ? "mt-1.5" : ""}`}
+        >
+          {ratesNote?.text}
+        </p>
+      </div>
 
       <fieldset aria-describedby={errors.interests ? "interests-error" : "interests-hint"}>
         <legend className="text-sm font-medium text-white/90">Interests</legend>

@@ -18,6 +18,7 @@ export const changelog: ChangelogEntry[] = [
       "Answers know your trip: cities, days, travellers and budget",
       "Suggested questions, a Stop button, and Try again when something goes wrong",
       "Three columns on wide screens: form, plan and chat; the chat sits under the plan on smaller screens",
+      "\"Show prices in\": see your budget and the plan's costs in US dollars, euros, pounds and four more currencies, at the European Central Bank's daily reference rate (estimates)",
     ],
   },
   {

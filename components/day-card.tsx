@@ -1,3 +1,4 @@
+import { convertedText, type ShowIn } from "@/lib/currency";
 import { formatINR } from "@/lib/format";
 import type { ItineraryDay } from "@/lib/itinerary";
 
@@ -16,8 +17,9 @@ function formatHours(hours: number) {
 }
 
 /** One day of the plan. Purely presentational: no state, no effects. */
-export function DayCard({ day }: { day: ItineraryDay }) {
+export function DayCard({ day, showIn = null }: { day: ItineraryDay; showIn?: ShowIn }) {
   const { travel } = day;
+  const converted = convertedText(day.estCostINR, showIn);
   const parts = [
     { label: "Morning", text: day.morning },
     { label: "Afternoon", text: day.afternoon },
@@ -56,7 +58,9 @@ export function DayCard({ day }: { day: ItineraryDay }) {
       </dl>
 
       <p className="mt-4 border-t border-white/10 pt-3 text-sm text-white/75">
-        ≈ {formatINR(day.estCostINR)} <span className="text-white/50">(estimate)</span>
+        ≈ {formatINR(day.estCostINR)}
+        {converted && <span className="text-white/90"> ({converted})</span>}{" "}
+        <span className="text-white/50">(estimate)</span>
       </p>
     </article>
   );
