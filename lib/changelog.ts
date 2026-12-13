@@ -11,6 +11,14 @@ export type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone or spec.
 export const changelog: ChangelogEntry[] = [
   {
+    milestone: "M4",
+    title: "Specialist planners (in progress)",
+    changes: [
+      "Optional start date in the trip form; picking it sets the month to match",
+      "\"How it works\" page, linked from the footer: the steps from form to plan, where the information comes from, and what happens to your details",
+    ],
+  },
+  {
     milestone: "M3",
     title: "Ask about your trip",
     changes: [

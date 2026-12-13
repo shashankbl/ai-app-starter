@@ -48,6 +48,13 @@ export default function Home() {
             className="font-medium text-amber-300 underline-offset-4 hover:text-amber-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
           >
             Changelog
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/how-it-works"
+            className="font-medium text-amber-300 underline-offset-4 hover:text-amber-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
+          >
+            How it works
           </Link>
         </footer>
       </div>

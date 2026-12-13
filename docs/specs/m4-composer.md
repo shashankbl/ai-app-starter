@@ -53,6 +53,7 @@ As a traveller, I want my plan to come from specialists who each think hard abou
   - `components/plan-placeholder.tsx`: the new "four specialist planners" loading text
   - `components/itinerary-view.tsx`: show the section below the tips
   - `docs/workflow.html`, `lib/changelog.ts` and the README: show the agents in the flowchart, add a changelog line, and list the new files
+  - `app/how-it-works/page.tsx`: step 3 now describes the four specialists and the composer, and the sources table adds Open-Meteo forecasts and OSRM road times
 - **Model call (composer):** one `runAgent` call, with up to 8,000 output tokens.
   - **System prompt:** the planner prompt + `STRUCTURED_OUTPUT_RULES` + `COMPOSER_RULES`.
   - **`COMPOSER_RULES`:**
@@ -81,7 +82,7 @@ As a traveller, I want my plan to come from specialists who each think hard abou
 
   Run `npm run build`.
 - [ ] Browser side: check `briefs`, add the new loading text, and add the **How this plan was made** section (with converted budget amounts). Check it with a render script. Run `npm run build`.
-- [ ] Update the flowchart in `docs/workflow.html`, the changelog and the README. Run `npm run lint` and `npm run build`.
+- [ ] Update the flowchart in `docs/workflow.html`, the How it works page (step 3 and the sources table), the changelog and the README. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
 - [ ] Every line in "Done when" is true, along with the "Done when" lines of specs 1–4

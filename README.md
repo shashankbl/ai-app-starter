@@ -107,6 +107,7 @@ ai-app-starter/
 ├── app/
 │   ├── page.tsx              # The home page: planner, city-fact button, footer
 │   ├── changelog/page.tsx    # /changelog: what's new, linked from the footer
+│   ├── how-it-works/page.tsx # /how-it-works: the app explained in plain words, linked from the footer
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
