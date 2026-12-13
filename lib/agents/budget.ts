@@ -36,7 +36,7 @@ export async function budgetAgent(request: TripRequest, signal?: AbortSignal): P
     schema: BudgetJudgement,
     system: BUDGET_SYSTEM,
     prompt: `Judge the budget for this trip.\n\n${describeTrip(request)}\nDaily budget for the whole group: ${formatINR(perDayINR)} (${formatINR(request.budgetINR)} over ${request.days} ${request.days === 1 ? "day" : "days"})`,
-    maxOutputTokens: 800,
+    maxOutputTokens: 1500,
     signal,
   });
   return completeBudgetBrief(perDayINR, judgement);

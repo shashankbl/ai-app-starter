@@ -5,7 +5,7 @@ import { composeItinerary } from "@/lib/agents/compose";
 import { codeChecks, reviewPlan } from "@/lib/agents/critic";
 import { cultureAgent } from "@/lib/agents/culture";
 import { logisticsAgent } from "@/lib/agents/logistics";
-import { AGENT_LABELS, AgentError } from "@/lib/agents/run-agent";
+import { AGENT_LABELS, AgentError, failureSummary } from "@/lib/agents/run-agent";
 import { seasonAgent } from "@/lib/agents/season";
 import { forecastsForPlan } from "@/lib/day-forecasts";
 import { startDeadline, withinTime } from "@/lib/deadline";
@@ -139,7 +139,8 @@ export async function POST(request: Request) {
               outcome: "revised",
               note: "The plan was revised once with these fixes. The reviewer's checks were on the first draft; code's checks are on the final plan.",
             };
-          } catch {
+          } catch (error) {
+            console.warn(`[plan] revision failed: ${failureSummary(error)}`);
             review = {
               checks: first.checks,
               fixes: first.fixes,
@@ -148,7 +149,8 @@ export async function POST(request: Request) {
             };
           }
         }
-      } catch {
+      } catch (error) {
+        console.warn(`[plan] review unavailable: ${failureSummary(error)}`);
         review = unavailable("The reviewer didn't answer in time.");
       }
     }
@@ -166,6 +168,10 @@ export async function POST(request: Request) {
 
     return Response.json({ itinerary, briefs, review, forecasts });
   } catch (error) {
+    // A safe one-line reason for the server log (see failureSummary), so a
+    // failure like "The culture planner didn't answer" can be diagnosed.
+    const agent = error instanceof AgentError ? error.agent : "plan";
+    console.warn(`[plan] ${agent} failed: ${failureSummary(error)}`);
     return Response.json({ error: describePlanError(error) }, { status: 502 });
   }
 }

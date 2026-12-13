@@ -67,3 +67,13 @@ As a traveller, I want my days filled with experiences that match what I care ab
 - [x] Every line in "Done when" is true (after spec 5)
 - [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass, with no key set
+
+## After launch: "The culture planner didn't answer"
+- **What happened:** on the live site a plan failed with *"The culture planner didn't answer."* There was no log to say why.
+- **Most likely cause:** the culture brief is the longest of the four, and its 1,500-token ceiling also has to hold Gemini 3's thinking. An answer cut off at the ceiling can't be read, and the test reproduces exactly that message.
+- **What changed (applies to every agent):**
+  - Token ceilings raised: culture 4,000; season and logistics 3,000; budget 1,500; critic 2,500; composer 12,000. They're ceilings, not targets; billing is for tokens used.
+  - Each "why" is asked to stay under 20 words.
+  - Interest tags are matched forgivingly ("forts and palaces" counts as "Forts & palaces"). An experience whose tag matches no interest is dropped instead of failing the plan.
+  - Nice-to-have lists (etiquette, food, packing, pacing, getting around) may be short or empty without failing the plan. The prompts still ask for the full amounts.
+  - Any agent failure now writes one safe line to the server log, for example `[plan] culture failed: NoObjectGeneratedError (finish reason: length)`. It holds error names, finish reasons and field names only: never the answer's text, the trip or the key.

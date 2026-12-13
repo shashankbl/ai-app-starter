@@ -14,7 +14,7 @@ const CULTURE_SYSTEM = `You are the culture specialist for an India trip planner
 
 Rules:
 - Suggest 3 to 10 experiences in the cities this trip is likely to visit. Together they must cover every interest the traveller picked, and each one is tagged with exactly one interest from the allowed list.
-- Suit the group: think about seniors, kids and any mobility needs, and say why each experience fits.
+- Suit the group: think about seniors, kids and any mobility needs, and say why each experience fits in one short sentence (under 20 words).
 - Festivals: name up to 3 that usually fall in the travel month in this region. Say roughly when, and that dates vary from year to year. If you're not sure something happens that month, leave it out; an empty list is fine.
 - Give 2 to 5 respectful, practical etiquette tips (for example dress and shoes at temples, asking before photographing people).
 - Give 2 to 6 local dishes worth trying, with the city.
@@ -28,7 +28,7 @@ export async function cultureAgent(request: TripRequest, signal?: AbortSignal): 
     schema: CultureJudgement,
     system: CULTURE_SYSTEM,
     prompt: `Suggest experiences for this trip.\n\n${describeTrip(request)}\nInterests to cover: ${request.interests.join(", ")}\nAllowed interest tags: ${INTERESTS.join(", ")}`,
-    maxOutputTokens: 1500,
+    maxOutputTokens: 4000,
     signal,
   });
   return tidyCultureBrief(request, judgement);
@@ -36,16 +36,23 @@ export async function cultureAgent(request: TripRequest, signal?: AbortSignal): 
 
 const clean = (text: string, max: number) => text.trim().slice(0, max);
 
+/** "forts and palaces" → "Forts & palaces"; null if it matches none of the form's interests. */
+export function matchInterest(tag: string) {
+  const key = (s: string) => s.toLowerCase().replace(/\band\b/g, "&").replace(/\s+/g, " ").trim();
+  return INTERESTS.find((i) => key(i) === key(tag)) ?? null;
+}
+
 /**
- * Trims and drops empty entries, enforces the limits, and lists any interest
- * the traveller picked that no experience covers (so the composer can cover
- * it). Unknown interest tags never get this far: the schema rejects them.
- * Throws AgentError("culture") if what's left doesn't pass CultureBrief.
+ * Trims and drops empty entries, matches each interest tag (dropping an
+ * experience whose tag matches no interest), enforces the limits, and lists
+ * any interest the traveller picked that no experience covers (so the
+ * composer can cover it). Throws AgentError("culture") only if what's left
+ * doesn't pass CultureBrief, e.g. no experiences at all.
  */
 export function tidyCultureBrief(request: TripRequest, judgement: CultureJudgement): CultureBrief {
   const experiences = judgement.experiences
-    .map((e) => ({ interest: e.interest, city: clean(e.city, 80), title: clean(e.title, 120), why: clean(e.why, 300) }))
-    .filter((e) => e.city && e.title && e.why)
+    .map((e) => ({ interest: matchInterest(e.interest), city: clean(e.city, 80), title: clean(e.title, 120), why: clean(e.why, 300) }))
+    .filter((e): e is typeof e & { interest: NonNullable<typeof e.interest> } => Boolean(e.interest && e.city && e.title && e.why))
     .slice(0, 10);
 
   const brief = CultureBrief.safeParse({

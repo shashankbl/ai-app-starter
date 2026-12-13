@@ -65,7 +65,7 @@ export const SeasonBrief = z.object({
     )
     .min(1)
     .max(6),
-  packing: z.array(z.string().min(1).max(100)).min(1).max(6),
+  packing: z.array(z.string().min(1).max(100)).max(6),
   summary: z.string().min(1).max(400),
   forecasts: z.array(PlaceForecast).max(6),
   /** Why there's no forecast, e.g. "The trip starts in 40 days…"; null when there is one. */
@@ -115,8 +115,9 @@ export const LogisticsBrief = z.object({
       }),
     )
     .min(1),
-  pacingNotes: z.array(z.string().min(1).max(200)).min(1).max(4),
-  localTransport: z.array(z.string().min(1).max(200)).min(1).max(4),
+  // Nice to have: a short or empty list never fails the plan.
+  pacingNotes: z.array(z.string().min(1).max(200)).max(4),
+  localTransport: z.array(z.string().min(1).max(200)).max(4),
 });
 
 export type LogisticsJudgement = z.infer<typeof LogisticsJudgement>;
@@ -173,14 +174,15 @@ export type BudgetBrief = z.infer<typeof BudgetBrief>;
 export const FESTIVAL_DATES_CAVEAT = "Dates vary each year; check before you go.";
 
 /**
- * What the culture agent's model writes. Loose except for the interest tags,
- * which must be one of the form's interests (an unknown tag fails the agent).
+ * What the culture agent's model writes. Loose on purpose: code matches each
+ * interest tag to the form's interests (forgiving case and "and" for "&")
+ * and drops an experience whose tag matches none, rather than failing the plan.
  */
 export const CultureJudgement = z.object({
   experiences: z
     .array(
       z.object({
-        interest: z.enum(INTERESTS).describe("Exactly one of the traveller's interests"),
+        interest: z.string().describe(`Exactly one of: ${INTERESTS.join(", ")}`),
         city: z.string().describe("The city where it happens"),
         title: z.string().describe("A short name, e.g. 'Sunset at Lake Pichola'"),
         why: z.string().describe("One sentence on why it suits this trip and group"),
@@ -214,7 +216,7 @@ export const CultureBrief = z.object({
         why: z.string().min(1).max(300),
       }),
     )
-    .min(3)
+    .min(1) // the prompt asks for 3–10; one is enough to build on
     .max(10),
   festivals: z
     .array(
@@ -226,8 +228,9 @@ export const CultureBrief = z.object({
       }),
     )
     .max(3),
-  etiquette: z.array(z.string().min(1).max(200)).min(2).max(5),
-  foods: z.array(z.object({ dish: z.string().min(1).max(80), city: z.string().min(1).max(80) })).min(2).max(6),
+  // The prompt asks for 2–5 and 2–6; fewer never fails the plan.
+  etiquette: z.array(z.string().min(1).max(200)).max(5),
+  foods: z.array(z.object({ dish: z.string().min(1).max(80), city: z.string().min(1).max(80) })).max(6),
   /** Interests the traveller picked that no experience covers: filled in by code for the composer. */
   missingInterests: z.array(z.enum(INTERESTS)),
 });

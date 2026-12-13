@@ -64,6 +64,21 @@ function Label({ children }: { children: ReactNode }) {
   return <p className="text-xs font-semibold uppercase tracking-wider text-white/50">{children}</p>;
 }
 
+/** A labelled bullet list, or nothing at all when the list is empty. */
+function List({ label, items }: { label: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <div>
+      <Label>{label}</Label>
+      <ul className="mt-1 list-disc space-y-0.5 pl-5">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Pill({ className, children }: { className: string; children: ReactNode }) {
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${className}`}>{children}</span>;
 }
@@ -184,9 +199,11 @@ export function HowPlanWasMade({
               <p className="mt-1 text-white/65">{season.forecastNote ?? "No forecast for these dates."}</p>
             )}
           </div>
-          <p>
-            <span className="font-medium text-white">Pack:</span> {season.packing.join(" · ")}
-          </p>
+          {season.packing.length > 0 && (
+            <p>
+              <span className="font-medium text-white">Pack:</span> {season.packing.join(" · ")}
+            </p>
+          )}
         </Part>
 
         <Part icon="🧭" title="Logistics">
@@ -209,22 +226,8 @@ export function HowPlanWasMade({
               </li>
             ))}
           </ol>
-          <div>
-            <Label>Pace</Label>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5">
-              {logistics.pacingNotes.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <Label>Getting around</Label>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5">
-              {logistics.localTransport.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </div>
+          <List label="Pace" items={logistics.pacingNotes} />
+          <List label="Getting around" items={logistics.localTransport} />
         </Part>
 
         <Part icon="💰" title="Budget">
@@ -294,18 +297,13 @@ export function HowPlanWasMade({
               <p className="mt-1 text-white/65">None worth planning around this month.</p>
             )}
           </div>
-          <div>
-            <Label>Etiquette</Label>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5">
-              {culture.etiquette.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
-          <p>
-            <span className="font-medium text-white">Try:</span>{" "}
-            {culture.foods.map((f) => `${f.dish} (${f.city})`).join(" · ")}
-          </p>
+          <List label="Etiquette" items={culture.etiquette} />
+          {culture.foods.length > 0 && (
+            <p>
+              <span className="font-medium text-white">Try:</span>{" "}
+              {culture.foods.map((f) => `${f.dish} (${f.city})`).join(" · ")}
+            </p>
+          )}
         </Part>
 
         {review && <Review review={review} />}

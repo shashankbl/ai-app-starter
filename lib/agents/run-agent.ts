@@ -1,5 +1,5 @@
 import { google } from "@ai-sdk/google";
-import { generateText, isStepCount, Output, type Tool, type ToolSet } from "ai";
+import { generateText, isStepCount, NoObjectGeneratedError, Output, type Tool, type ToolSet } from "ai";
 import type { z } from "zod";
 import { GEMINI_MODEL } from "@/lib/model";
 
@@ -82,6 +82,34 @@ export class AgentError extends Error {
 }
 
 /**
+ * A one-line reason an agent failed, safe to log: error names, finish
+ * reasons, HTTP status codes, and the names of fields that failed their
+ * checks. Never the model's text, the trip details, or the key.
+ *
+ * Examples: "NoObjectGeneratedError (finish reason: length)",
+ * "the brief failed its checks at: experiences, foods", "TimeoutError".
+ */
+export function failureSummary(error: unknown): string {
+  const cause = error instanceof AgentError ? error.cause : error;
+  if (NoObjectGeneratedError.isInstance(cause)) {
+    return `NoObjectGeneratedError (finish reason: ${cause.finishReason ?? "unknown"})`;
+  }
+  if (typeof cause === "object" && cause !== null) {
+    if ("issues" in cause && Array.isArray(cause.issues)) {
+      const fields = [...new Set(cause.issues.map((i: { path?: unknown[] }) => i.path?.[0] ?? "(whole brief)"))];
+      return `the brief failed its checks at: ${fields.slice(0, 6).join(", ")}`;
+    }
+    const name = "name" in cause ? String(cause.name) : "Error";
+    const status = (cause as { statusCode?: number }).statusCode;
+    // Our own rejections (plain Error, e.g. "Route has 3 days…") carry no
+    // traveller content, so their message is safe and useful.
+    if (name === "Error" && "message" in cause) return `rejected: ${String(cause.message).slice(0, 120)}`;
+    return status ? `${name} (HTTP ${status})` : name;
+  }
+  return "unknown error";
+}
+
+/**
  * Asks Gemini for one structured answer that must match `schema`, optionally
  * letting it call `tools` first. Each tool round is one step, and the final
  * answer is one more step; the agent's limit comes from AGENT_STEP_LIMITS,
@@ -105,6 +133,11 @@ export async function runAgent<T>({
   system: string;
   prompt: string;
   tools?: ToolSet;
+  /**
+   * A ceiling, not a target: you're billed for tokens used. With Gemini 3
+   * models the model's thinking counts towards it, so a tight ceiling can cut
+   * the answer off before it's complete.
+   */
   maxOutputTokens: number;
   timeoutMs?: number;
   /** Shared by agents running together, so one failure can stop the rest. */

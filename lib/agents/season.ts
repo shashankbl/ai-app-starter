@@ -29,7 +29,7 @@ export async function seasonAgent(request: TripRequest, signal?: AbortSignal): P
     system: SEASON_SYSTEM,
     prompt: `Rate the season for this trip.\n\n${describeTrip(request)}`,
     tools: { getWeather: weatherTool(request, (result) => results.push(result)) },
-    maxOutputTokens: 1500,
+    maxOutputTokens: 3000,
     signal,
   });
   return tidySeasonBrief(request, judgement, results);

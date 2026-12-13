@@ -60,7 +60,7 @@ export async function composeItinerary(
     schema: Itinerary,
     system: `${TRAVEL_PLANNER_SYSTEM_PROMPT}\n\n${STRUCTURED_OUTPUT_RULES}\n\n${COMPOSER_RULES}`,
     prompt: `${buildTripPrompt(request)}\n\nSpecialist briefs (JSON):\n${JSON.stringify(briefs)}${revise}`,
-    maxOutputTokens: 8000,
+    maxOutputTokens: 12000,
     timeoutMs: options.timeoutMs,
     signal: options.signal,
   });

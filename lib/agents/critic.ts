@@ -118,7 +118,7 @@ export async function reviewPlan(
     schema: CriticJudgement,
     system: CRITIC_SYSTEM,
     prompt: `Review this plan.\n\n${describeTrip(request)}\n\nSpecialist briefs (JSON):\n${JSON.stringify(briefs)}\n\nThe plan (JSON):\n${JSON.stringify(itinerary)}\n\nAlready checked by code (don't repeat these):\n${fromCode.map((c) => `- ${c.id}: ${c.result} (${c.note})`).join("\n")}`,
-    maxOutputTokens: 1000,
+    maxOutputTokens: 2500,
     timeoutMs: options.timeoutMs,
     signal: options.signal,
   });
