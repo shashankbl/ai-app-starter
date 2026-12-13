@@ -9,6 +9,7 @@ This page shows how the M4 specs fit together. It isn't a spec itself. Each spec
 | 3 | [Budget agent](m4-budget-agent.md) | A daily budget split into stay, food, transport and activities | After spec 5 |
 | 4 | [Culture agent](m4-culture-agent.md) | Experiences matched to your interests, festivals, etiquette, food | After spec 5 |
 | 5 | [Composer and pipeline](m4-composer.md) | Runs the four agents in parallel, then writes the Itinerary from their briefs | Yes: the plan, plus a "How this plan was made" panel |
+| 6 | [Critic and guardrails](m4-critic-and-guardrails.md) | A critic that reviews each plan and triggers one revision; rate limits, step and tool-call caps, time limits | Part A after spec 5; Part B any time |
 
 ## How a plan is made after M4
 

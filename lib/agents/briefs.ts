@@ -120,3 +120,48 @@ export const LogisticsBrief = z.object({
 
 export type LogisticsJudgement = z.infer<typeof LogisticsJudgement>;
 export type LogisticsBrief = z.infer<typeof LogisticsBrief>;
+
+// ── Budget agent ───────────────────────────────────────────────────────────
+
+export const STAY_LEVELS = ["budget", "mid-range", "premium"] as const;
+export const BUDGET_VERDICTS = ["comfortable", "tight", "not enough"] as const;
+
+/** What the budget agent's model writes: judgement only. Code does all the arithmetic. */
+export const BudgetJudgement = z.object({
+  sharePercent: z
+    .object({
+      stay: z.number(),
+      food: z.number(),
+      transport: z.number(),
+      activities: z.number(),
+    })
+    .describe("Whole-number percentages of the daily budget for each part, adding up to 100. Transport means local transport plus travel between cities."),
+  stayLevel: z.enum(STAY_LEVELS).describe("The kind of stay this budget buys for this group, place and month"),
+  verdict: z.enum(BUDGET_VERDICTS).describe("Whether the budget is comfortable, tight or not enough"),
+  reason: z.string().describe("One sentence explaining the verdict"),
+  savingTips: z.array(z.string()).describe("Up to 3 ways to save money; empty if the budget is comfortable"),
+});
+
+/** Rupees for each part of a day: always adds up to the daily budget. */
+const Split = z.object({
+  stay: z.number().int().min(0),
+  food: z.number().int().min(0),
+  transport: z.number().int().min(0),
+  activities: z.number().int().min(0),
+});
+
+/** The budget agent's brief, after code has added the rupees and checked it. */
+export const BudgetBrief = z.object({
+  /** The whole group's budget for one day: budgetINR ÷ days, worked out by code. */
+  perDayINR: z.number().int().positive(),
+  sharePercent: Split,
+  /** perDayINR split by the shares, worked out by code; adds up to perDayINR exactly. */
+  perDaySplitINR: Split,
+  stayLevel: z.enum(STAY_LEVELS),
+  verdict: z.enum(BUDGET_VERDICTS),
+  reason: z.string().min(1).max(300),
+  savingTips: z.array(z.string().min(1).max(200)).max(3),
+});
+
+export type BudgetJudgement = z.infer<typeof BudgetJudgement>;
+export type BudgetBrief = z.infer<typeof BudgetBrief>;

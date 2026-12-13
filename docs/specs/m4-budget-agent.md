@@ -1,6 +1,6 @@
 # Spec: Budget agent
 
-**Milestone:** M4 · **Status:** Draft · Spec 3 of 5 ([overview](m4-agents-overview.md))
+**Milestone:** M4 · **Status:** Approved · Spec 3 of 5 ([overview](m4-agents-overview.md))
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -62,8 +62,8 @@ As a traveller, I want to know what my budget really buys each day, what kind of
   - **Fixed by code:** the rupee amounts are rounded so that their sum equals `perDayINR` exactly. Any rounding difference goes into "stay".
 
 ## 5. Tasks
-- [ ] Add `BudgetBrief` to `lib/agents/briefs.ts`. Run `npm run build`.
-- [ ] Add `lib/agents/budget.ts` with the arithmetic. Test it with the AI SDK's test model:
+- [x] Add `BudgetBrief` to `lib/agents/briefs.ts`. Run `npm run build`.
+- [x] Add `lib/agents/budget.ts` with the arithmetic. Test it with the AI SDK's test model:
   - ₹1,50,000 over 4 days gives ₹37,500 a day, and the split adds up exactly.
   - Shares adding up to 90 are rejected.
   - The prompt contains the daily budget.
@@ -73,4 +73,4 @@ As a traveller, I want to know what my budget really buys each day, what kind of
 ## 6. Check
 - [ ] Every line in "Done when" is true (after spec 5)
 - [ ] `docs/critic-checklist.md` passes
-- [ ] `npm run lint` and `npm run build` pass, with no key set
+- [x] `npm run lint` and `npm run build` pass, with no key set
