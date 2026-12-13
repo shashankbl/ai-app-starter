@@ -1,6 +1,6 @@
 # Spec: City facts instead of jokes
 
-**Milestone:** M2 · **Status:** Approved
+**Milestone:** M2 · **Status:** Done
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -8,10 +8,10 @@
 As a traveller, I want a quick fact about an Indian city instead of a joke about robots, so that the button fits a trip planner. It still shows that the AI connection works.
 
 ## 2. Done when
-- [ ] In **About this app**, I see a **🏙️ Tell me about an Indian city** button instead of **Tell me a joke**.
-- [ ] When I click it, I see the city's name and one short fact about it, with *"✓ Gemini is connected"* and a note that the fact is AI-generated and worth double-checking. Clicking again usually gives a different city.
-- [ ] When the key is missing or Gemini fails, I see a friendly message, the same as before.
-- [ ] Nothing in the app, the README or the project rules still mentions jokes, apart from the M0 changelog entry, which is history.
+- [x] In **About this app**, I see a **🏙️ Tell me about an Indian city** button instead of **Tell me a joke**.
+- [x] When I click it, I see the city's name and one short fact about it, with *"✓ Gemini is connected"* and a note that the fact is AI-generated and worth double-checking. Clicking again usually gives a different city.
+- [x] When the key is missing or Gemini fails, I see a friendly message, the same as before.
+- [x] Nothing in the app, the README or the project rules still mentions jokes, apart from the M0 changelog entry, which is history.
 
 ## 3. Not now
 - A fact about the city typed in the trip form
@@ -40,7 +40,7 @@ As a traveller, I want a quick fact about an Indian city instead of a joke about
 - [x] Update `README.md` and the Commands line in `CLAUDE.md`, `AGENTS.md` and `GEMINI.md`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass
 - [x] `grep -ri joke` finds only the M0 changelog entry and past specs

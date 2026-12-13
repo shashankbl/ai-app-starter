@@ -1,6 +1,6 @@
 # Spec: Show the itinerary as day cards
 
-**Milestone:** M2 · **Status:** Approved
+**Milestone:** M2 · **Status:** Done
 
 <!-- Claude drafted the top half. Edit it freely: it's yours. -->
 
@@ -8,11 +8,11 @@
 As a traveller, I want each day of my plan shown as its own clear card with an estimated cost, so that I can scan the trip quickly and see whether it roughly fits my budget.
 
 ## 2. Done when
-- [ ] When a plan arrives, I see the trip title and summary, then one card per day showing **Day 2 · Udaipur**, the theme, and **Morning / Afternoon / Evening** sections.
-- [ ] On a travel day, the card shows a travel line such as **🚆 Train · Jaipur → Udaipur · about 6 h (approx.)**. On a day with no travel, there's no travel line.
-- [ ] Each card shows **≈ ₹12,000 (estimate)**, and above the cards I see the total, for example *"Estimated total ≈ ₹48,000: within your ₹1,50,000 budget"* (or *"over your budget"*), followed by *"Estimates only. Actual prices vary."*
-- [ ] Below the cards I see the tips list and a **Plan another trip** button that takes me back to the form with my answers kept. *(Replaced by **Edit trip** in [m2-split-screen.md](m2-split-screen.md).)*
-- [ ] On a phone the cards stack in one column and nothing overflows the screen.
+- [x] When a plan arrives, I see the trip title and summary, then one card per day showing **Day 2 · Udaipur**, the theme, and **Morning / Afternoon / Evening** sections.
+- [x] On a travel day, the card shows a travel line such as **🚆 Train · Jaipur → Udaipur · about 6 h (approx.)**. On a day with no travel, there's no travel line.
+- [x] Each card shows **≈ ₹12,000 (estimate)**, and above the cards I see the total, for example *"Estimated total ≈ ₹48,000: within your ₹1,50,000 budget"* (or *"over your budget"*), followed by *"Estimates only. Actual prices vary."*
+- [x] Below the cards I see the tips list and a **Plan another trip** button that takes me back to the form with my answers kept. *(Replaced by **Edit trip** in [m2-split-screen.md](m2-split-screen.md).)*
+- [x] On a phone the cards stack in one column and nothing overflows the screen.
 
 ## 3. Not now
 - Editing or reordering days
@@ -42,7 +42,7 @@ As a traveller, I want each day of my plan shown as its own clear card with an e
 - [x] Check the layout at phone width and add the M2 changelog entry. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass
-- [ ] Looks right on the `.vercel.app` link from a phone
+- [x] Looks right on the `.vercel.app` link from a phone

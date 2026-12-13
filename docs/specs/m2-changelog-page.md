@@ -1,6 +1,6 @@
 # Spec: Changelog on its own page
 
-**Milestone:** M2 · **Status:** Approved
+**Milestone:** M2 · **Status:** Done
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -8,10 +8,10 @@
 As a traveller, I want the home page to be about planning my trip, so that the planner isn't followed by a long list of release notes. People who are curious can still find the changelog from a link in the footer.
 
 ## 2. Done when
-- [ ] The home page no longer shows the changelog. At the very bottom, a footer has a **Changelog** link.
-- [ ] When I click **Changelog**, I go to `/changelog`, which shows every entry (M2, M1, M0), newest first, in the same night-sky style, with a **← Back to the planner** link.
-- [ ] When I open `/changelog` directly or refresh it, it loads, and the browser tab says *"Changelog · India Trip Planner"*.
-- [ ] On a phone, the footer and the changelog page are easy to read, and nothing overflows.
+- [x] The home page no longer shows the changelog. At the very bottom, a footer has a **Changelog** link.
+- [x] When I click **Changelog**, I go to `/changelog`, which shows every entry (M2, M1, M0), newest first, in the same night-sky style, with a **← Back to the planner** link.
+- [x] When I open `/changelog` directly or refresh it, it loads, and the browser tab says *"Changelog · India Trip Planner"*.
+- [x] On a phone, the footer and the changelog page are easy to read, and nothing overflows.
 
 ## 3. Not now
 - Dates or version numbers on entries
@@ -38,6 +38,6 @@ As a traveller, I want the home page to be about planning my trip, so that the p
 - [x] Update `README.md` and `docs/specs/README.md`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass

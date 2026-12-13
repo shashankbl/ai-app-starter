@@ -1,6 +1,6 @@
 # Spec: Split-screen planner
 
-**Milestone:** M2 · **Status:** Approved
+**Milestone:** M2 · **Status:** Done
 
 <!-- Claude drafted the top half from your request. Edit it freely: it's yours. -->
 
@@ -8,11 +8,11 @@
 As a traveller, I want the trip form and my plan side by side on one screen, so that I can tweak my answers and plan again while still seeing the result, without jumping back and forth.
 
 ## 2. Done when
-- [ ] On a laptop-width screen (1024px or wider), I see the trip form on the left and a plan panel on the right. Before I plan, the right side says *"Your plan will appear here"*.
-- [ ] While planning, the right side shows placeholder cards with *"Planning your trip…"*, and the form stays visible and filled in.
-- [ ] When the plan arrives, it appears on the right. The form stays in view while I scroll through the cards, and I can change a field and click **Plan my trip** again without losing anything.
-- [ ] On a phone, the form is on top and the plan below. When the plan arrives, the page scrolls to it, and an **Edit trip** button takes me back up to the form.
-- [ ] When something goes wrong, the message and **Try again** appear in the plan panel.
+- [x] On a laptop-width screen (1024px or wider), I see the trip form on the left and a plan panel on the right. Before I plan, the right side says *"Your plan will appear here"*.
+- [x] While planning, the right side shows placeholder cards with *"Planning your trip…"*, and the form stays visible and filled in.
+- [x] When the plan arrives, it appears on the right. The form stays in view while I scroll through the cards, and I can change a field and click **Plan my trip** again without losing anything.
+- [x] On a phone, the form is on top and the plan below. When the plan arrives, the page scrolls to it, and an **Edit trip** button takes me back up to the form.
+- [x] When something goes wrong, the message and **Try again** appear in the plan panel.
 
 ## 3. Not now
 - A draggable divider between the two sides
@@ -56,7 +56,7 @@ As a traveller, I want the trip form and my plan side by side on one screen, so 
 - [x] Compact header in `app/page.tsx`, move the joke button and changelog into an About section, and add a changelog line. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
 - [x] `npm run lint` and `npm run build` pass
-- [ ] Checked at phone width (about 390px), tablet width (about 768px) and laptop width (1280px or more)
+- [x] Checked at phone width (about 390px), tablet width (about 768px) and laptop width (1280px or more)

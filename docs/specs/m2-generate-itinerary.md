@@ -1,6 +1,6 @@
 # Spec: Generate an itinerary with Gemini
 
-**Milestone:** M2 · **Status:** Approved
+**Milestone:** M2 · **Status:** Done
 
 <!-- Claude drafted the top half. Edit it freely: it's yours. -->
 
@@ -8,9 +8,9 @@
 As a traveller, after I submit the trip form, I want a day-by-day plan made for my trip, so that I have a starting itinerary in seconds.
 
 ## 2. Done when
-- [ ] When I submit a valid form, the button changes to **"Planning your trip…"**, and then I see the trip title, the summary and a plain list of days (*Day 1 · Jaipur · Pink City forts*).
-- [ ] The plan has exactly as many days as I asked for, numbered 1, 2, 3 and so on.
-- [ ] When the API key is missing, Gemini fails, or the reply doesn't match the schema, I see a friendly message and a **Try again** button, and my form is still filled in.
+- [x] When I submit a valid form, the button changes to **"Planning your trip…"**, and then I see the trip title, the summary and a plain list of days (*Day 1 · Jaipur · Pink City forts*).
+- [x] The plan has exactly as many days as I asked for, numbered 1, 2, 3 and so on.
+- [x] When the API key is missing, Gemini fails, or the reply doesn't match the schema, I see a friendly message and a **Try again** button, and my form is still filled in.
 - [x] When someone sends a bad request straight to `POST /api/itinerary` (for example `days: 9`), they get a `400` that says which field is wrong.
 
 ## 3. Not now
@@ -68,7 +68,7 @@ As a traveller, after I submit the trip form, I want a day-by-day plan made for 
 - [x] Add `TripPlanner`: connect the form to the API and show the plain result and error states. Run `npm run lint` and `npm run build`.
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes, especially the Security section. The "data/*.json" item is a known gap, see above.
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes, especially the Security section. The "data/*.json" item is a known gap, see above.
 - [x] `npm run lint` and `npm run build` pass, and the build passes **without** a key
-- [ ] Tried with the example trip (Jaipur, Udaipur in December, 4 days, 2 adults and 1 senior, ₹1,50,000, Forts & palaces and Food)
+- [x] Tried with the example trip (Jaipur, Udaipur in December, 4 days, 2 adults and 1 senior, ₹1,50,000, Forts & palaces and Food)
